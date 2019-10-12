@@ -1,5 +1,5 @@
 # TodeSplat
-TodeSplat is a language that helps you to make elements for the Sandboys engine.
+TodeSplat is a language that helps you make elements for the Sandboys engine.
 
 ## Element
 The most important part of TodeSplat is the `element` expression. It defines a new element:
@@ -94,3 +94,69 @@ Valid points of view:
 * `front` (default)
 * `top`
 * `side`
+
+## Inputs
+Inputs are the characters you write on the left-hand-side of a rule diagram to check an element's surroundings.<br>
+There are some in-built inputs that you can use straight away:
+* `@` This atom.
+* `_` An empty space.
+* `#` A non-empty space.
+* `.` Any space.
+* `x` Not a space (ie: the edge of the universe).
+
+You can also define your own inputs.<br>
+You do this by defining a Javascript function that checks the space.<br>
+You can define an input within an element to make it only available to that element.<br>
+Or you can define in outside any element to make it globally available to all elements.
+
+```
+input S (space) => space && space.atom && space.atom.type == Sand
+```
+In the above input, you can see that that Javascript function checks that (1) the space exists, (2) it contains an atom, and (3) the atom is sand.<br>
+You can also do multi-line functions by ending a line with `{` and ending the function with `}` at the same indentation as the start:
+```
+input S (space) => {
+    if (!space) return false
+    if (!space.atom) return false
+    return space.atom.type == Sand
+}
+```
+
+## Outputs
+Outputs are almost exactly the same as inputs. Instead of checking the space, they define the instruction for how to change the space.<br>
+Some are built-in already:
+* `@` Place this atom in the space.
+* `_` Empty the space.
+* `.` Do nothing.
+
+You can make your own outputs in the same way as inputs:
+```
+output S (space) => {
+    const atom = makeAtom(Sand)
+    setSpaceAtom(space, atom)
+}
+```
+The above output makes a new Sand atom and puts it in the space.
+
+## Output Arguments
+You can transfer data from an input to the outputs.<br>
+You can do this by adding a property to the `args` parameter:
+```
+input S (space, args) => {
+
+    // Return false if it is not sand
+    if (!space && !space.atom && space.atom.type != Sand) return false
+
+    // If it is sand, save the atom into the arguments object
+    args.sand = space.atom
+    return true
+}
+```
+
+Then, you can access the argument in an output:
+```
+output S (space, {sand}) => {
+    // Place the sand atom into the space
+    setSpaceAtom(sand)
+}
+```
