@@ -93,14 +93,14 @@ The above rule only happens 50% of the time.
 
 ## Point of View
 By default, the rule diagram is positioned as if you are looking from the `front`.<br>
-You can give a rule a label to make the diagram represent another point of view.
+You can give the rule a label to make the diagram represent another point of view.
 ```
 rule top {
     @ => _
     _    @
 }
 ```
-This rule's diagram is shown from a bird's eye view instead of from the front.<br>
+The above rule's diagram is shown from a bird's eye view instead of from the front.<br>
 Valid points of view:
 * `front` (default)
 * `top`
