@@ -42,7 +42,9 @@ element Sand {
 
 }
 ```
-An element's rules show it how to act in the Sandboys world. It checks its surroundings to see if it matches the left-hand-side of the rule (the inputs). If it matches, it changes it to look like the right-out-side of the rule (the outputs).<br>
+An element's rules show it how to act in the Sandboys world.<br>
+It checks its surroundings to see if it matches the left-hand-side of the rule (the inputs).<br>
+If it matches, it changes it to look like the right-hand-side of the rule (the outputs).<br>
 Rules are checked in order. The first rule to match is the one that gets used.
 
 ## Diagram
