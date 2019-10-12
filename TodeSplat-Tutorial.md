@@ -93,7 +93,6 @@ The above rule only happens 50% of the time.
 
 ## Point of View
 By default, the rule diagram is positioned as if you are looking from the `front`.<br>
-So the diagram's axes are x and y.
 You can give a rule a label to make the diagram represent another point of view.
 ```
 rule top {
