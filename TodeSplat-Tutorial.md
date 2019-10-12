@@ -10,8 +10,8 @@ element Sand {}
 You can give your element properties. Space them out on different lines:
 ```
 element Sand {
-   colour "yellow"
-   meaningOfLife 42
+    colour "yellow"
+    meaningOfLife 42
 }
 ```
 Some properties are in-built and affect things about the element, like `colour`.<br>
@@ -28,17 +28,17 @@ You can give your element rules by using the `rule` keyword:
 ```
 element Sand {
    
-   colour "yellow"
+    colour "yellow"
    
-   rule {
-      @ => _
-      _    @
-   }
+    rule {
+        @ => _
+        _    @
+    }
 
-   rule {
-      @ => _
-      x    x
-   }
+    rule {
+        @ => _
+        x    x
+    }
 
 }
 ```
@@ -49,8 +49,8 @@ A rule's diagram shows how things are arranged.<br>
 Let's look at a rule more closely:
 ```
 rule {
-   @ => _
-   _    @
+    @ => _
+    _    @
 }
 ```
 Inputs:<br>
@@ -67,8 +67,8 @@ In other words, the rule moves the element down, leaving an empty space behind.
 You can add a symmetry label to a rule to make it randomly choose a way of reflecting itself.
 ```
 rule y {
-   @ => _
-   _    @
+    @ => _
+    _    @
 }
 ```
 The above rule has a `y` symmetry. It will randomly reflect itself in the y-axis.<br>
@@ -78,14 +78,24 @@ The symmetries label can be any combination of `x`, `y` and `z`.<br>
 eg: `xz`<br>
 eg: `xyz`
 
+## Chance
+You can add a label to say the chance of a rule happening:
+```
+rule 0.5 {
+    @ => _
+    _    @
+}
+```
+The above rule only happens 50% of the time.
+
 ## Point of View
 By default, the rule diagram is positioned as if you are looking from the `front`.<br>
 So the diagram's axes are x and y.
 You can give a rule a label to make the diagram represent another point of view.
 ```
 rule top {
-   @ => _
-   _    @
+    @ => _
+    _    @
 }
 ```
 This rule's diagram is shown from a bird's eye view instead of from the front.<br>
@@ -115,9 +125,9 @@ In the above input, you can see that that Javascript function checks that (1) th
 You can also do multi-line functions by ending a line with `{` and ending the function with `}` at the same indentation as the start:
 ```
 input S (space) => {
-    if (!space) return false
-    if (!space.atom) return false
-    return space.atom.type == Sand
+     if (!space) return false
+     if (!space.atom) return false
+     return space.atom.type == Sand
 }
 ```
 
@@ -131,8 +141,8 @@ Some are built-in already:
 You can make your own outputs in the same way as inputs:
 ```
 output S (space) => {
-    const atom = makeAtom(Sand)
-    setSpaceAtom(space, atom)
+     const atom = makeAtom(Sand)
+     setSpaceAtom(space, atom)
 }
 ```
 The above output makes a new Sand atom and puts it in the space.
