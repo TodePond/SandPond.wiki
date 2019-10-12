@@ -1,4 +1,5 @@
-TodeSplat is a language that helps you make elements for the Sandboys engine.
+TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
+It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
 ## Element
 The most important part of TodeSplat is the `element` expression. It defines a new element:
