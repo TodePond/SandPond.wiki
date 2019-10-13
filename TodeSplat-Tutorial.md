@@ -67,46 +67,6 @@ The `@` symbol shows where to put the element.<br>
 The `_` symbol shows where to put an empty space.<br>
 In other words, the rule moves the element down, leaving an empty space behind.
 
-## Symmetries
-You can add a symmetry label to a rule to make it randomly choose a way of reflecting itself.
-```
-rule y {
-    @ => _
-    _    @
-}
-```
-The above rule has a `y` symmetry. It will randomly reflect itself in the y-axis.<br>
-In other words, it might fall down, or it might fall up.
-
-The symmetries label can be any combination of `x`, `y` and `z`.<br>
-eg: `xz`<br>
-eg: `xyz`
-
-## Chance
-You can add a label to say the chance of a rule happening:
-```
-rule 0.5 {
-    @ => _
-    _    @
-}
-```
-The above rule only happens 50% of the time.
-
-## Point of View
-By default, the rule diagram is positioned as if you are looking from the `front`.<br>
-You can give the rule a label to make the diagram represent another point of view.
-```
-rule top {
-    @ => _
-    _    @
-}
-```
-The above rule's diagram is shown from a bird's eye view instead of from the front.<br>
-Valid points of view:
-* `front` (default)
-* `top`
-* `side`
-
 ## Inputs
 Inputs are the characters you write on the left-hand-side of a rule diagram to check an element's surroundings.<br>
 There are some in-built inputs that you can use straight away:
@@ -149,6 +109,57 @@ output S (space) => {
 }
 ```
 The above output makes a new Sand atom and puts it in the space.
+
+## Symmetries
+You can add a symmetry label to a rule to make it randomly choose a way of reflecting itself.
+```
+rule y {
+    @ => _
+    _    @
+}
+```
+The above rule has a `y` symmetry. It will randomly reflect itself in the y-axis.<br>
+In other words, it might fall down, or it might fall up.
+
+The symmetries label can be any combination of `x`, `y` and `z`.<br>
+eg: `xz`<br>
+eg: `xyz`
+
+## Super-Symmetries
+You can add a super-symmetry label to make a rule always reflect in that axis.<br>
+You write it  the same way as normal symmetries but with capital letters instead.
+```
+rule Y {
+   @ => @
+   .    _
+}
+```
+The above rule will empty the space above and below an atom.
+
+## Chance
+You can add a label to say the chance of a rule happening:
+```
+rule 0.5 {
+    @ => _
+    _    @
+}
+```
+The above rule only happens 50% of the time.
+
+## Point of View
+By default, the rule diagram is positioned as if you are looking from the `front`.<br>
+You can give the rule a label to make the diagram represent another point of view.
+```
+rule top {
+    @ => _
+    _    @
+}
+```
+The above rule's diagram is shown from a bird's eye view instead of from the front.<br>
+Valid points of view:
+* `front` (default)
+* `top`
+* `side`
 
 ## Output Arguments
 You can transfer data from an input to the outputs.<br>
