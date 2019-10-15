@@ -7,7 +7,7 @@ The most important part of TodeSplat is the `element` expression. It defines a n
 element Sand {}
 ```
 
-## Properties
+## Element Properties
 You can give your element properties. Space them out on different lines:
 ```
 element Sand {
@@ -23,6 +23,16 @@ These are all the in-built properties:<br>
 * `precise` (if true, the dropper tool will only place one atom of the element at a time)
 * `floor` (if true, the dropper tool will place the atom on the floor instead of dropping it from the air)
 * `hidden` (if true, the element will not appear in the menu)
+
+## Atom Properties
+Atoms of the element can have their own properties too.<br>
+The `property` keyword shows what the atom's default properties are.
+```
+element Sand {
+    colour "yellow"
+    property isWet false
+}
+```
 
 ## Rules
 You can give your element rules by using the `rule` keyword:
@@ -87,7 +97,7 @@ input S (space) => space && space.atom && space.atom.type == Sand
 In the above input, you can see that that Javascript function checks that (1) the space exists, (2) it contains an atom, and (3) the atom is sand.<br>
 You can also do multi-line functions by ending a line with `{` and ending the function with `}` at the same indentation as the start:
 ```
-input S (space) => {
+input S ({space}) => {
      if (!space) return false
      if (!space.atom) return false
      return space.atom.type == Sand
@@ -103,7 +113,7 @@ Some are built-in already:
 
 You can make your own outputs in the same way as inputs:
 ```
-output S (space) => {
+output S ({space}) => {
      const atom = makeAtom(Sand)
      setSpaceAtom(space, atom)
 }
@@ -137,7 +147,7 @@ rule Y {
 The above rule will empty the space above and below an atom.
 
 ## Chance
-You can add a label to say the chance of a rule happening:
+You can add a number label to say the chance of a rule happening:
 ```
 rule 0.5 {
     @ => _
@@ -165,7 +175,7 @@ Valid points of view:
 You can transfer data from an input to the outputs.<br>
 You can do this by adding a property to the `args` parameter:
 ```
-input S (space, args) => {
+input S ({space, args}) => {
 
     // Return false if it is not sand
     if (!space && !space.atom && space.atom.type != Sand) return false
@@ -178,8 +188,16 @@ input S (space, args) => {
 
 Then, you can access the argument in an output:
 ```
-output S (space, {sand}) => {
+output S ({space, sand}) => {
     // Place the sand atom into the space
     setSpaceAtom(sand)
 }
 ```
+
+## Input Layers (coming soon)
+Rules can have more than one layer of inputs.
+```
+input a ({self}) => self.isAwake
+rule xyz { @a => @_ => _@ }
+```
+The above rule, (1) checks if the atom is awake, (2) checks if the next space is empty, (3) moves into it.
