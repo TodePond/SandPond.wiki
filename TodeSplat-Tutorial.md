@@ -190,11 +190,11 @@ Then, you can access the argument in an output:
 ```
 output S ({space, sand}) => {
     // Place the sand atom into the space
-    setSpaceAtom(sand)
+    setSpaceAtom(space, sand)
 }
 ```
 
-## Input Layers (coming soon)
+## Input Layers
 Rules can have more than one layer of inputs.
 ```
 input a ({self}) => self.isAwake
