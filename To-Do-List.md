@@ -6,7 +6,6 @@
 * Make a FoodDropper element.
 * Make a Seed element that digs into Sand and grows a Plant.
 * Try out implementing a BuildSeed for some sort of structure.
-* Add controls for pause, play, etc...
 * [Minor clean up](https://app.milanote.com/1Imjt71qhPkY5L) ⏳ Started 22.10.19
 * Change atom `property` keyword to atom `data` to distinguish it from element properties.
 * Implement extending inputs and outputs to combine them together.
@@ -31,6 +30,7 @@
 * ADD VR SUPPORT.
 
 ## Done
+* Add controls for pause, play, etc... ✔️ 31.10.19
 * Add a search bar to the elements menu. ✔️ 31.10.19
 * Put menu items into categories. ✔️ 31.10.19
 * Make different input layers test in succession instead of at the same time. ✔️ 24.10.19
