@@ -22,7 +22,9 @@ These are all the in-built properties:<br>
 * `opacity`
 * `precise` (if true, the dropper tool will only place one atom of the element at a time)
 * `floor` (if true, the dropper tool will place the atom on the floor instead of dropping it from the air)
-* `hidden` (if true, the element will not appear in the menu)
+* `hidden` (if true, the element will not appear in the menu
+* `category` (determines which menu category to appear in)
+* `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 
 ## Atom Properties
 Atoms of the element can have their own properties too.<br>
