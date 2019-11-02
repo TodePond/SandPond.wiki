@@ -10,7 +10,6 @@
 * Change atom `property` keyword to atom `data` to distinguish it from element properties.
 * Implement extending inputs and outputs to combine them together.
 * Put all global functions into interface objects. ⏳ Started 22.10.19
-* Let rules choose to allow other rules to match afterwards.
 * Let rule inputs lead into another set of rules to match.
 * When an atom chooses a symmetry for that tick, make it choose the same symmetry for each rule that has the same symmetries.
 * Fix mobile and touchscreen controls.
@@ -30,6 +29,7 @@
 * ADD VR SUPPORT.
 
 ## Done
+* Let rules choose to allow other rules to match afterwards. ✔️ 2.11.19
 * Add controls for pause, play, etc... ✔️ 31.10.19
 * Add a search bar to the elements menu. ✔️ 31.10.19
 * Put menu items into categories. ✔️ 31.10.19
