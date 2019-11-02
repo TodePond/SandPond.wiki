@@ -1,3 +1,5 @@
+# WARNING: This tutorial is out-of-sync with the current version of Sandboys. Should be fixed in a couple of days.
+
 TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
@@ -96,7 +98,7 @@ You can define an input within an element to make it only available to that elem
 Or you can define in outside any element to make it globally available to all elements.
 
 ```
-input S ({space}) => space && space.atom && space.atom.type == Sand
+input S ({space}) => space && space.atom && space.atom.element == Sand
 ```
 In the above input, you can see that that Javascript function checks that (1) the space exists, (2) it contains an atom, and (3) the atom is sand.<br>
 You can also do multi-line functions by ending a line with `{` and ending the function with `}` at the same indentation as the start:
@@ -104,7 +106,7 @@ You can also do multi-line functions by ending a line with `{` and ending the fu
 input S ({space}) => {
      if (!space) return false
      if (!space.atom) return false
-     return space.atom.type == Sand
+     return space.atom.element == Sand
 }
 ```
 
