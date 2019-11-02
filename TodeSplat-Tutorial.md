@@ -7,7 +7,7 @@ The most important part of TodeSplat is the `element` expression. It defines a n
 element Sand {}
 ```
 
-## Element Properties
+## Properties
 You can give your element properties. Space them out on different lines:
 ```
 element Sand {
@@ -26,13 +26,14 @@ These are all the in-built properties:<br>
 * `category` (determines which menu category to appear in)
 * `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 
-## Atom Properties
-Atoms of the element can have their own properties too.<br>
-The `property` keyword shows what the atom's default properties are.
+## Data (not implemented yet)
+Atoms of the element can carry data.<br>
+Use the `data` keyword to shows what data the atom holds, and its default value.
 ```
 element Sand {
     colour "yellow"
-    property isWet false
+    data isWet false
+    data temperature 15
 }
 ```
 
