@@ -88,6 +88,7 @@ There are some in-built inputs that you can use straight away:
 * `#` A non-empty space.
 * `.` Any space.
 * `x` Not a space (ie: the edge of the universe).
+* `*` Anything.
 
 You can also define your own inputs.<br>
 You do this by defining a Javascript function that checks the space.<br>
@@ -95,7 +96,7 @@ You can define an input within an element to make it only available to that elem
 Or you can define in outside any element to make it globally available to all elements.
 
 ```
-input S (space) => space && space.atom && space.atom.type == Sand
+input S ({space}) => space && space.atom && space.atom.type == Sand
 ```
 In the above input, you can see that that Javascript function checks that (1) the space exists, (2) it contains an atom, and (3) the atom is sand.<br>
 You can also do multi-line functions by ending a line with `{` and ending the function with `}` at the same indentation as the start:
@@ -204,3 +205,21 @@ input a ({self}) => self.isAwake
 rule xyz { @a => @_ => _@ }
 ```
 The above rule, (1) checks if the atom is awake, (2) checks if the next space is empty, (3) moves into it.
+
+## Actions
+Use the `action` keyword to give actions to an element.<br>
+Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.
+```
+element Dropper {
+    output S ({space}) => Space.setAtom(space, Atom.make(Sand))
+    
+    // Drop some sand below me
+    action {
+        @ => _
+        _    @
+    }
+    
+    // Then... move into space
+    action xyz { @_ => _@ }
+}
+```
