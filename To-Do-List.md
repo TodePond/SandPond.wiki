@@ -1,9 +1,8 @@
 ## To-Do
+* Flip the z-axis.
 * Electricity element.
 * SparkFly element.
-* Make a controllable Player element.
 * Make a FirstPersonPlayer element.
-* Make a controllable SpaceShipDropper element.
 * Make a Bomb that explodes when it hits the floor.
 * Make a FoodDropper element.
 * Make a Seed element that digs into Sand and grows a Plant.
@@ -29,6 +28,8 @@
 * ADD VR SUPPORT.
 
 ## Done
+* Make a controllable Player element. ✔️ 3.11.19
+* Make a controllable SpaceShipDropper element. ✔️ 3.11.19
 * Reduce scope of AtomType. ✔️ 3.11.19
 * Change atom `property` keyword to atom `data` to distinguish it from element properties. ✔️ 3.11.19
 * Let rules choose to allow other rules to match afterwards. ✔️ 2.11.19
@@ -37,7 +38,6 @@
 * Put menu items into categories. ✔️ 31.10.19
 * Make different input layers test in succession instead of at the same time. ✔️ 24.10.19
 * Reduce scope of World object. ✔️ 23.10.19
-* Flip the z-axis. ❌ Don't need to do this anymore because I flipped 2D mode upright instead 23.10.19
 * Rotate 2D mode so that it shows an upright flat plane when looking from the front. ✔️ 23.10.19
 * Support multiple layers of inputs. ✔️ 16.10.19
 * Make input and output arguments all named. ✔️ 15.10.19
