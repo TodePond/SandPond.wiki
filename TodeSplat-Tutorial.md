@@ -1,5 +1,3 @@
-# WARNING: This tutorial is out-of-sync with the current version of Sandboys. Should be fixed in a couple of days.
-
 TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
@@ -26,7 +24,7 @@ These are all the in-built properties:<br>
 * `floor` (if true, the dropper tool will place the atom on the floor instead of dropping it from the air)
 * `hidden` (if true, the element will not appear in the menu
 * `category` (determines which menu category to appear in)
-* `continuous` (if true, holding down the mouse button will continue to pour more atoms, default is true)
+* `continuous` (not properly implemented yet, if true, holding down the mouse button will continue to pour more atoms, default is true)
 
 ## Data
 Atoms of the element can carry data.<br>
@@ -178,8 +176,8 @@ Valid points of view:
 * `top`
 * `side`
 
-## Output Arguments
-You can transfer data from an input to the outputs.<br>
+## Arguments
+You can transfer data from one diagram layer to the next.<br>
 You can do this by adding a property to the `args` parameter:
 ```
 input S ({space, args}) => {
@@ -245,7 +243,7 @@ rule XYZ { @f => ?? => FF }
 
 In other words, if there is a Fire atom next to me, explode into flames.
 
-## Tally
+## Tally (not properly implemented yet)
 Use the in-built `^` input to count up successful inputs.<br>
 This example is similar to the previous one:
 ```
@@ -268,14 +266,14 @@ rule XYZ { @f => ^^ => FF }
 
 In other words, if there are at least two Fire atoms next to me, explode into flames.
 
-## Extend
+## Extend (not implemented yet)
 Inputs can extend other inputs to combine them together.
 ```
 input S extends # ({space}) => space.atom.element == Sand
 ```
 This extends the in-built `#` input that checks that there is an atom in the space.
 
-## Ruleset
+## Ruleset (not implemented yet)
 Elements can copy another element's rules (and actions).
 ```
 element Snow {
