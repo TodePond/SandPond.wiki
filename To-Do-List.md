@@ -2,12 +2,13 @@
 * Electricity element.
 * SparkFly element.
 * Make a controllable Player element.
+* Make a FirstPersonPlayer element.
+* Make a controllable SpaceShipDropper element.
 * Make a Bomb that explodes when it hits the floor.
 * Make a FoodDropper element.
 * Make a Seed element that digs into Sand and grows a Plant.
 * Try out implementing a BuildSeed for some sort of structure.
 * [Minor clean up](https://app.milanote.com/1Imjt71qhPkY5L) ⏳ Started 22.10.19
-* Change atom `property` keyword to atom `data` to distinguish it from element properties.
 * Implement extending inputs and outputs to combine them together.
 * Put all global functions into interface objects. ⏳ Started 22.10.19
 * Let rule inputs lead into another set of rules to match.
@@ -15,8 +16,7 @@
 * Fix mobile and touchscreen controls.
 * Make the dropper place atoms on top of other atoms if it is being blocked.
 * Move functions to their appropriate files. ⏳ Started 22.10.19
-* Reduce scope of AtomType.
-* Rename certain things to match T2Tile. eg: "neighbours" to "event window"✔️, "atomType" to "element", "axes" to "symmetries". ⏳ Started 22.10.19
+* Rename certain things to match T2Tile. eg: "neighbours" to "event window"✔️, "atomType" to "element"✔️, "axes" to "symmetries". ⏳ Started 22.10.19
 * Try separating colour and visibility into different attributes. 
 * Implement a Universe class that combines separate Worlds together. ⏳ Started 24.10.19
 * Implement demon horde sort.
@@ -29,6 +29,8 @@
 * ADD VR SUPPORT.
 
 ## Done
+* Reduce scope of AtomType. ✔️ 3.11.19
+* Change atom `property` keyword to atom `data` to distinguish it from element properties. ✔️ 3.11.19
 * Let rules choose to allow other rules to match afterwards. ✔️ 2.11.19
 * Add controls for pause, play, etc... ✔️ 31.10.19
 * Add a search bar to the elements menu. ✔️ 31.10.19
