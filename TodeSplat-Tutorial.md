@@ -183,13 +183,10 @@ You can transfer data from an input to the outputs.<br>
 You can do this by adding a property to the `args` parameter:
 ```
 input S ({space, args}) => {
-
-    // Return false if it is not sand
-    if (!space && !space.atom && space.atom.type != Sand) return false
-
-    // If it is sand, save the atom into the arguments object
-    args.sand = space.atom
-    return true
+    if (space && space.atom && space.atom.element == Sand) {
+        args.sand = space.atom
+        return true
+    }
 }
 ```
 
@@ -214,7 +211,7 @@ Use the `action` keyword to give actions to an element.<br>
 Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.
 ```
 element Dropper {
-    output S ({space}) => Space.setAtom(space, Atom.make(Sand))
+    output S ({space}) => SPACE.setAtom(space, ATOM.make(Sand))
     
     // Drop some sand below me
     rule {
@@ -270,3 +267,22 @@ rule XYZ { @f => ^^ => FF }
 * `FF` Output: Make fire everywhere around me.
 
 In other words, if there are at least two Fire atoms next to me, explode into flames.
+
+## Extend
+Inputs can extend other inputs to combine them together.
+```
+input S extends # ({space}) => space.atom.element == Sand
+```
+This extends the in-built `#` input that checks that there is an atom in the space.
+
+## Ruleset
+Elements can copy another element's rules (and actions).
+```
+element Snow {
+    colour "yellow"
+    output W ({space}) => SPACE.setAtom(space, ATOM.make(Water))
+    rule 0.01 { @ => W }
+    ruleset Powder
+}
+```
+This snow element melts 1% of the time. The rest of the time, it behaves like Powder.
