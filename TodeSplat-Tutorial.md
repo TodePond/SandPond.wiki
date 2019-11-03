@@ -26,9 +26,9 @@ These are all the in-built properties:<br>
 * `floor` (if true, the dropper tool will place the atom on the floor instead of dropping it from the air)
 * `hidden` (if true, the element will not appear in the menu
 * `category` (determines which menu category to appear in)
-* `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
+* `continuous` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 
-## Data (not implemented yet)
+## Data
 Atoms of the element can carry data.<br>
 Use the `data` keyword to shows what data the atom holds, and its default value.
 ```
@@ -117,14 +117,15 @@ Some are built-in already:
 * `_` Empty the space.
 * `.` Do nothing.
 
-You can make your own outputs in the same way as inputs:
+You can make your own outputs in the same way as inputs.<br>
+The `SPACE` and `ATOM` objects can help:
 ```
 output S ({space}) => {
-     const atom = makeAtom(Sand)
-     setSpaceAtom(space, atom)
+     const atom = ATOM.make(Sand)
+     SPACE.setAtom(space, atom)
 }
 ```
-The above output makes a new Sand atom and puts it in the space.
+The above output makes a new Sand atom and puts it in the space.<br>
 
 ## Symmetries
 You can add a symmetry label to a rule to make it randomly choose a way of reflecting itself.
@@ -196,7 +197,7 @@ Then, you can access the argument in an output:
 ```
 output S ({space, sand}) => {
     // Place the sand atom into the space
-    setSpaceAtom(space, sand)
+    SPACE.setAtom(space, sand)
 }
 ```
 
@@ -216,12 +217,54 @@ element Dropper {
     output S ({space}) => Space.setAtom(space, Atom.make(Sand))
     
     // Drop some sand below me
-    action {
+    rule {
         @ => _
         _    @
     }
     
-    // Then... move into space
+    // Afterwards... move into space
     action xyz { @_ => _@ }
 }
 ```
+
+## Multi-Layer Matching
+These in-built inputs can be useful when working with super-symmetries:
+* `?`: Checks that `success` was set to true.
+* `!`: Checks that `success` was not set to false.
+
+```
+input f ({space, args}) => {
+    if (space && space.atom && space.atom.element == Fire) args.success = true
+    return true
+}
+
+output F ({space}) => SPACE.setAtom(space, ATOM.make(Fire))
+
+rule XYZ { @f => ?? => FF }
+```
+* `@f` First Input: If there is Fire in any space around me, mark success as true.<br>
+* `??` Second Input: Check that success was marked as true.
+* `FF` Output: Make fire everywhere around me.
+In other words, if there is a Fire atom next to me, explode into flames.
+
+## Tally
+Use the in-built `^` input to count up successful inputs.<br>
+This example is similar to the previous one:
+```
+input f ({space, args}) => {
+    if (args.threshold == undefined) {
+        args.tally = 0
+        args.threshold = 2
+    } 
+    if (space && space.atom && space.atom.element == Fire) args.tally++
+    return true
+}
+
+output F ({space}) => SPACE.setAtom(space, ATOM.make(Fire))
+
+rule XYZ { @f => ^^ => FF }
+```
+* `@f` First Input: If there is Fire in any space around me, increase the tally.<br>
+* `^^` Second Input: Check that the tally meets the minimum threshold.
+* `FF` Output: Make fire everywhere around me.
+In other words, if there are at least two Fire atoms next to me, explode into flames.
