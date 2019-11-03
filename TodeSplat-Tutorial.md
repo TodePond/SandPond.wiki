@@ -282,7 +282,7 @@ element Snow {
     colour "yellow"
     output W ({space}) => SPACE.setAtom(space, ATOM.make(Water))
     rule 0.01 { @ => W }
-    ruleset Powder
+    ruleset Sand
 }
 ```
 This snow element melts 1% of the time. The rest of the time, it behaves like Powder.
