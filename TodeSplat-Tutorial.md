@@ -244,7 +244,7 @@ rule XYZ { @f => ?? => FF }
 ```
 * `@f` First Input: If there is Fire in any space around me, mark success as true.<br>
 * `??` Second Input: Check that success was marked as true.
-* `FF` Output: Make fire everywhere around me.
+* `FF` Output: Make fire everywhere around me.<br>
 In other words, if there is a Fire atom next to me, explode into flames.
 
 ## Tally
@@ -266,5 +266,5 @@ rule XYZ { @f => ^^ => FF }
 ```
 * `@f` First Input: If there is Fire in any space around me, increase the tally.<br>
 * `^^` Second Input: Check that the tally meets the minimum threshold.
-* `FF` Output: Make fire everywhere around me.
+* `FF` Output: Make fire everywhere around me.<br>
 In other words, if there are at least two Fire atoms next to me, explode into flames.
