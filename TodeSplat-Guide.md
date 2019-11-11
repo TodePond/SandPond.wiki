@@ -283,4 +283,4 @@ element Snow {
     ruleset Sand
 }
 ```
-This snow element melts 1% of the time. The rest of the time, it behaves like Powder.
+This snow element melts 1% of the time. The rest of the time, it behaves like Sand.
