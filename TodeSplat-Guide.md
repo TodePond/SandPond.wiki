@@ -125,24 +125,24 @@ output S ({space}) => {
 ```
 The above output makes a new Sand atom and puts it in the space.<br>
 
-## Symmetries
-You can add a symmetry label to a rule to make it randomly choose a way of reflecting itself.
+## Reflections
+You can add a reflection label to a rule to make it randomly choose a way of reflecting itself.
 ```
 rule y {
     @ => _
     _    @
 }
 ```
-The above rule has a `y` symmetry. It will randomly reflect itself in the y-axis.<br>
+The above rule has a `y` reflection. It will randomly reflect itself in the y-axis.<br>
 In other words, it might fall down, or it might fall up.
 
-The symmetries label can be any combination of `x`, `y` and `z`.<br>
+The reflections label can be any combination of `x`, `y` and `z`.<br>
 eg: `xz`<br>
 eg: `xyz`
 
-## Super-Symmetries
-You can add a super-symmetry label to make a rule always reflect in that axis.<br>
-You write it  the same way as normal symmetries but with capital letters instead.
+## Symmetries
+You can add a symmetry label to make a rule always symmetrical in that axis.<br>
+You write it just like reflections but with capital letters instead.
 ```
 rule Y {
    @ => @
@@ -212,9 +212,9 @@ element Dropper {
     output S ({space}) => SPACE.setAtom(space, ATOM.make(Sand))
     
     // Drop some sand below me
-    rule {
-        @ => _
-        _    @
+    action {
+        @ => @
+        _    S
     }
     
     // Afterwards... move into space
@@ -223,7 +223,7 @@ element Dropper {
 ```
 
 ## Multi-Layer Matching
-These in-built inputs can be useful when working with super-symmetries:
+These in-built inputs can be useful when working with symmetries:
 * `?`: Checks that `success` was set to true.
 * `!`: Checks that `success` was not set to false.
 
@@ -266,14 +266,14 @@ rule XYZ { @f => ^^ => FF }
 
 In other words, if there are at least two Fire atoms next to me, explode into flames.
 
-## Extend (not implemented yet)
+## Extend
 Inputs can extend other inputs to combine them together.
 ```
 input S extends # ({space}) => space.atom.element == Sand
 ```
 This extends the in-built `#` input that checks that there is an atom in the space.
 
-## Ruleset (not implemented yet)
+## Ruleset
 Elements can copy another element's rules (and actions).
 ```
 element Snow {
