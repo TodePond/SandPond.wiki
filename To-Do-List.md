@@ -1,10 +1,18 @@
 ## To-Do
+* Implement `given` keyword from SPLAT as syntax sugar over `input`.
+* Implement `vote` keyword from SPLAT.
+* Implement `check` keyword from SPLAT.
+* Implement `change` keyword from SPLAT as syntax sugar over `output`.
+* Remove multiple layers of inputs - was used for mostly unintended and misleading purposes. Should be covered by chaining rules together and the `check` and `vote` keywords.
+* Give the user hands in VR.
+* Let the user drop atoms in VR.
+* Let the user use the menu in VR.
 * Flip the z-axis.
 * SparkFly element.
 * Make a FirstPersonPlayer element.
 * Make a FoodDropper element.
 * Make a Seed element that digs into Sand and grows a Plant.
-* Try out implementing a BuildSeed for some sort of structure.
+* Try out implementing a generalised BuildSeed for some sort of structure.
 * [Minor clean up](https://app.milanote.com/1Imjt71qhPkY5L) ⏳ Started 22.10.19
 * Put all global functions into interface objects. ⏳ Started 22.10.19
 * Let rule inputs lead into another set of rules to match.
@@ -20,9 +28,9 @@
 * Highlight elements that you hover over in the menu.
 * Allow different size atoms.
 * Try out managing spaces and atoms in WebAssembly.
-* ADD VR SUPPORT.
 
 ## Done
+* ADD VR SUPPORT. ✔️ 23.11.19
 * Try separating colour and visibility into different attributes. ✔️ 9.11.19
 * Rename certain things to match T2Tile. eg: "neighbours" to "event window", "atomType" to "element", "axes" to "symmetries". ✔️ 11.11.19
 * Implement extending inputs and outputs to combine them together. ✔️ 10.11.19
