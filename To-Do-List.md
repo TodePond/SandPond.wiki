@@ -1,9 +1,7 @@
 ## To-Do
-* Implement `given` keyword from SPLAT as syntax sugar over `input`.
+* Make each rule write its function at startup.
 * Implement `vote` keyword from SPLAT.
 * Implement `check` keyword from SPLAT.
-* Implement `change` keyword from SPLAT as syntax sugar over `output`.
-* Remove multiple layers of inputs - was used for mostly unintended and misleading purposes. Should be covered by chaining rules together and the `check` and `vote` keywords.
 * Give the user hands in VR.
 * Let the user drop atoms in VR.
 * Let the user use the menu in VR.
@@ -13,13 +11,10 @@
 * Make a FoodDropper element.
 * Make a Seed element that digs into Sand and grows a Plant.
 * Try out implementing a generalised BuildSeed for some sort of structure.
-* [Minor clean up](https://app.milanote.com/1Imjt71qhPkY5L) ⏳ Started 22.10.19
-* Put all global functions into interface objects. ⏳ Started 22.10.19
 * Let rule inputs lead into another set of rules to match.
 * When an atom chooses a symmetry for that tick, make it choose the same symmetry for each rule that has the same symmetries.
 * Fix mobile and touchscreen controls.
 * Make the dropper place atoms on top of other atoms if it is being blocked.
-* Move functions to their appropriate files. ⏳ Started 22.10.19
 * Implement a Universe class that combines separate Worlds together. ⏳ Started 24.10.19
 * Implement demon horde sort.
 * Add panning to camera controls.
@@ -30,6 +25,12 @@
 * Try out managing spaces and atoms in WebAssembly.
 
 ## Done
+* Implement `given` keyword from SPLAT as syntax sugar over `input`. ✔️
+* Implement `change` keyword from SPLAT as syntax sugar over `output`. ✔️
+* Remove multiple layers of inputs - was used for mostly unintended and misleading purposes. Should be covered by chaining rules together and the `check` and `vote` keywords. ✔️
+* [Minor clean up](https://app.milanote.com/1Imjt71qhPkY5L) ✔️
+* Put all global functions into interface objects. ✔️
+* Move functions to their appropriate files. ✔️
 * ADD VR SUPPORT. ✔️ 23.11.19
 * Try separating colour and visibility into different attributes. ✔️ 9.11.19
 * Rename certain things to match T2Tile. eg: "neighbours" to "event window", "atomType" to "element", "axes" to "symmetries". ✔️ 11.11.19
