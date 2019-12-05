@@ -24,7 +24,8 @@ These are all the in-built properties:<br>
 * `floor` (if true, the dropper tool will place the atom on the floor instead of dropping it from the air)
 * `hidden` (if true, the element will not appear in the menu
 * `category` (determines which menu category to appear in)
-* `continuous` (not properly implemented yet, if true, holding down the mouse button will continue to pour more atoms, default is true)
+* `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
+* `default` (if true, this element will be picked by the dropper when you load the page)
 
 ## Data
 Atoms of the element can carry data.<br>
@@ -140,17 +141,6 @@ The reflections label can be any combination of `x`, `y` and `z`.<br>
 eg: `xz`<br>
 eg: `xyz`
 
-## Symmetries
-You can add a symmetry label to make a rule always symmetrical in that axis.<br>
-You write it just like reflections but with capital letters instead.
-```
-rule Y {
-   @ => @
-   .    _
-}
-```
-The above rule will empty the space above and below an atom.
-
 ## Chance
 You can add a number label to say the chance of a rule happening:
 ```
@@ -176,34 +166,6 @@ Valid points of view:
 * `top`
 * `side`
 
-## Arguments
-You can transfer data from one diagram layer to the next.<br>
-You can do this by adding a property to the `args` parameter:
-```
-input S ({space, args}) => {
-    if (space && space.atom && space.atom.element == Sand) {
-        args.sand = space.atom
-        return true
-    }
-}
-```
-
-Then, you can access the argument in an output:
-```
-output S ({space, sand}) => {
-    // Place the sand atom into the space
-    SPACE.setAtom(space, sand)
-}
-```
-
-## Input Layers
-Rules can have more than one layer of inputs.
-```
-input a ({self}) => self.isAwake
-rule xyz { @a => @_ => _@ }
-```
-The above rule, (1) checks if the atom is awake, (2) checks if the next space is empty, (3) moves into it.
-
 ## Actions
 Use the `action` keyword to give actions to an element.<br>
 Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.
@@ -221,50 +183,6 @@ element Dropper {
     action xyz { @_ => _@ }
 }
 ```
-
-## Multi-Layer Matching
-These in-built inputs can be useful when working with symmetries:
-* `?`: Checks that `success` was set to true.
-* `!`: Checks that `success` was not set to false.
-
-```
-input f ({space, args}) => {
-    if (space && space.atom && space.atom.element == Fire) args.success = true
-    return true
-}
-
-output F ({space}) => SPACE.setAtom(space, ATOM.make(Fire))
-
-rule XYZ { @f => ?? => FF }
-```
-* `@f` First Input: If there is Fire in any space around me, mark success as true.<br>
-* `??` Second Input: Check that success was marked as true.
-* `FF` Output: Make fire everywhere around me.
-
-In other words, if there is a Fire atom next to me, explode into flames.
-
-## Tally (not properly implemented yet)
-Use the in-built `^` input to count up successful inputs.<br>
-This example is similar to the previous one:
-```
-input f ({space, args}) => {
-    if (args.threshold == undefined) {
-        args.tally = 0
-        args.threshold = 2
-    } 
-    if (space && space.atom && space.atom.element == Fire) args.tally++
-    return true
-}
-
-output F ({space}) => SPACE.setAtom(space, ATOM.make(Fire))
-
-rule XYZ { @f => ^^ => FF }
-```
-* `@f` First Input: If there is Fire in any space around me, increase the tally.<br>
-* `^^` Second Input: Check that the tally meets the minimum threshold.
-* `FF` Output: Make fire everywhere around me.
-
-In other words, if there are at least two Fire atoms next to me, explode into flames.
 
 ## Extend
 Inputs can extend other inputs to combine them together.
