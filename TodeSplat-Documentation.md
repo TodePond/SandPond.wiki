@@ -254,8 +254,8 @@ This extends the in-built `#` input that checks that there is an atom in the spa
 Elements can copy another element's rules (and actions).
 ```
 element Snow {
-    colour "yellow"
-    output W ({space}) => SPACE.setAtom(space, ATOM.make(Water))
+    colour "white"
+    change W () => new Water()
     rule 0.01 { @ => W }
     ruleset Sand
 }
