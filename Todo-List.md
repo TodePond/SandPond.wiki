@@ -1,4 +1,3 @@
-## To-Do
 * Make each rule write its function at startup.
 * Implement `vote` keyword from SPLAT.
 * Implement `check` keyword from SPLAT.
