@@ -1,4 +1,3 @@
-* Make each rule write its function at startup.
 * Implement `vote` keyword from SPLAT.
 * Implement `check` keyword from SPLAT.
 * Give the user hands in VR.
@@ -24,6 +23,8 @@
 * Try out managing spaces and atoms in WebAssembly.
 
 ## Done
+* Make each element write its function at startup. ✔️
+* Make each rule write its function at startup. ✔️
 * Implement `given` keyword from SPLAT as syntax sugar over `input`. ✔️
 * Implement `change` keyword from SPLAT as syntax sugar over `output`. ✔️
 * Remove multiple layers of inputs - was used for mostly unintended and misleading purposes. Should be covered by chaining rules together and the `check` and `vote` keywords. ✔️
