@@ -91,7 +91,7 @@ There are some in-built inputs that you can use straight away:
 * `x` Not a space (ie: the edge of the universe).
 * `*` Anything.
 
-You can also make your own inputs by using the following keywords:
+You can also make your own input characters by using the following keywords:
 * `given`
 * `select`
 * `vote`
@@ -104,24 +104,101 @@ Some are built-in already:
 * `_` Empty the space.
 * `.` Do nothing.
 
-You can make your own outputs with the following keywords:
+You can make your own output characters with the following keywords:
 * `change`
 * `keep`
 
-## Reflections
-You can add a reflection label to a rule to make it randomly choose a way of reflecting itself.
+## Symmetries
+You can add a symmetries label to a rule to make it randomly choose a way of reflecting itself.
 ```
 rule y {
     @ => _
     _    @
 }
 ```
-The above rule has a `y` reflection. It will randomly reflect itself in the y-axis.<br>
+The above rule has a `y` symmetry. It will randomly reflect itself in the y-axis.<br>
 In other words, it might fall down, or it might fall up.
 
 The reflections label can be any combination of `x`, `y` and `z`.<br>
 eg: `xz`<br>
 eg: `xyz`
+
+## Given
+All `given` inputs must be true for a rule to be chosen.
+```
+given W (element) => element == Water
+
+rule {
+    W => _
+    @    @
+}
+```
+If there is a water atom above me, delete me.
+
+## Change
+`change` outputs say what atom to put in a space.
+```
+change W () => new Water()
+
+rule {
+    @ => @
+    _    W
+}
+```
+This makes a water atom and places it below.
+
+## Keep
+`keep` outputs don't do anything. They just leave that space how it is.
+```
+keep n
+
+rule {
+    @ => n
+}
+```
+This does nothing...
+
+## Select
+`select` inputs save data that can be used in an output.
+```
+given W (element) => element == Water
+select W (atom) => atom
+change W (selected) => selected
+
+rule {
+    @ => W
+    W    @
+}
+```
+This selects a water atom below, and swaps places with it.
+
+## Check
+All `check` inputs must be true for a rule to be chosen. They happen after all other input checks. Also, they don't get cached like `given`s, so you can be sure that they will always run. Useful for non-deterministic checks or, like when you want to include some random chance. Also useful for checks with side-effects, like displaying to the UI.
+```
+given W (element) => element == Water
+check W () => Math.random() < 0.5 
+
+rule {
+    W => .
+    @    _
+}
+```
+If there is a water element above me, do a random check that passes 50% of the time, and delete me.
+
+## Vote
+`vote` inputs increase a counter for every character that is true for all its votes. You can check the number of votes in a `check`.
+```
+vote f (element) => element == Fire
+check f (votes) => votes > 2
+change F () => new Fire()
+
+rule {
+     f      .
+    f@f => .F.
+     f      .
+}
+```
+If there are more than 2 fire atoms, turn myself into fire.
 
 ## Chance
 You can add a number label to say the chance of a rule happening:
@@ -167,9 +244,9 @@ element Dropper {
 ```
 
 ## Extend
-Inputs can extend other inputs to combine them together.
+Inputs and outputs can extend other events to combine them together.
 ```
-input S extends # ({space}) => space.atom.element == Sand
+input S extends #
 ```
 This extends the in-built `#` input that checks that there is an atom in the space.
 
