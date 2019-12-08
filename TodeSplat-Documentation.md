@@ -133,7 +133,7 @@ rule {
     @    @
 }
 ```
-If there is a water atom above me, delete me.
+If there is a water atom above me, delete it.
 
 ## Change
 `change` outputs say what atom to put in a space.
@@ -179,11 +179,11 @@ given W (element) => element == Water
 check W () => Math.random() < 0.5 
 
 rule {
-    W => .
-    @    _
+    W => _
+    @    @
 }
 ```
-If there is a water element above me, do a random check that passes 50% of the time, and delete me.
+If there is a water element above me, do a random check that passes 50% of the time, and delete the water.
 
 ## Vote
 `vote` inputs increase a counter for every character that is true for all its votes. You can check the number of votes in a `check`.
