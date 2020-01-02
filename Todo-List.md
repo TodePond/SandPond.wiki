@@ -1,3 +1,5 @@
+* Rewrite TodeSplat transpiler so that one function is produced for each element, instead of one function for each rule.
+* Change random symmetry selection so that one random symmetry is chosen for an atom's whole tick, rather than a new symmetry chosen for each rule check.
 * Implement `vote` keyword from SPLAT.
 * Implement `check` keyword from SPLAT.
 * Give the user hands in VR.
