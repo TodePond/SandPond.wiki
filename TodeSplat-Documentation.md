@@ -27,7 +27,7 @@ These are all the in-built properties:<br>
 * `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 * `default` (if true, this element will be picked by the dropper when you load the page)
 
-## Data
+## Data (status: bugged)
 Atoms of the element can carry data.<br>
 Use the `data` keyword to shows what data the atom holds, and its default value.
 ```
@@ -94,8 +94,8 @@ There are some in-built inputs that you can use straight away:
 You can also make your own input characters by using the following keywords:
 * `given`
 * `select`
-* `vote`
-* `check`
+* `vote` (not currently implemented)
+* `check` (not currently implemented)
 
 ## Outputs
 Outputs are the characters you write on the right-hand-side of a rule diagram to say what to do when a rule has been matched.<br>
@@ -172,7 +172,7 @@ rule {
 ```
 This selects a water atom below, and swaps places with it.
 
-## Check
+## Check (status: not currently implemented)
 All `check` inputs must be true for a rule to be chosen. They happen after all other input checks. Also, they don't get cached like `given`s, so you can be sure that they will always run. Useful for non-deterministic checks or, like when you want to include some random chance. Also useful for checks with side-effects, like displaying to the UI.
 ```
 given W (element) => element == Water
@@ -185,7 +185,7 @@ rule {
 ```
 If there is a water element above me, do a random check that passes 50% of the time, and delete the water.
 
-## Vote
+## Vote (status: not currently implemented)
 `vote` inputs increase a counter for every character that is true for all its votes. You can check the number of votes in a `check`.
 ```
 vote f (element) => element == Fire
