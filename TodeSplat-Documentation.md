@@ -27,7 +27,7 @@ These are all the in-built properties:<br>
 * `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 * `default` (if true, this element will be picked by the dropper when you load the page)
 
-## Data (status: bugged)
+## Data
 Atoms of the element can carry data.<br>
 Use the `data` keyword to shows what data the atom holds, and its default value.
 ```
@@ -158,8 +158,17 @@ rule {
 ```
 This does nothing...
 
+Keeps can still have a function like usual.
+```
+keep n () => print("I'm doing nothing!")
+
+rule {
+    @ => n
+}
+```
+
 ## Select
-`select` inputs save data that can be used in an output.
+`select` inputs save data that can be used in an output that uses the same character.
 ```
 given W (element) => element == Water
 select W (atom) => atom
@@ -243,7 +252,7 @@ element Dropper {
 }
 ```
 
-## Extend
+## Extend (status: not currently implemented)
 Inputs and outputs can extend other events to combine them together.
 ```
 input S extends #
