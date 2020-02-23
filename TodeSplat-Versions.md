@@ -8,6 +8,21 @@ It also contains some code examples to demonstrate some of the bigger changes.
 input W (space) => space && space.atom && space.atom.element == Water
 output W (space) => Space.setAtom(space, Atom.make(Water))
 ```
+```
+element Sand {
+
+    rule y {
+        @ => _
+        _    @
+    }
+
+    rule y {
+        @  => _
+        #_    #@
+    }
+
+}
+```
 
 ## TodeSplat 1
 * Flipped around how symmetries worked: Before, `xyz` meant all axes were locked. Now, `xyz` means all axes can change.<br>
@@ -18,6 +33,22 @@ output W (space) => Space.setAtom(space, Atom.make(Water))
 input W extends # ({space}) => space.atom.element == Water
 output W ({space}) => SPACE.setAtom(space, ATOM.make(Water))
 ```
+```
+element Sand {
+
+    rule {
+        @ => _
+        _    @
+    }
+
+    rule xz {
+        @  => _
+        #_    #@
+    }
+
+}
+```
+
 ## TodeSplat 2
 * Replaced `input` with `given` and `select`.<br>
 * Replaced `output` with `change` and `keep`.<br>
@@ -35,4 +66,21 @@ change W () => new Water()
 
 ## TodeSplat 4 (planned changes)
 * Removed Super Symmetries (a feature that let you construct 3D diagrams). Now, all diagrams must be 2D only.<br>
-* Removed dynamic element arguments. Replaced by `arg` keyword.<br>
+* Removed dynamic element arguments. Replaced by `param` keyword.<br>
+* Removed rule labels (eg: `xyz`, `0.3`, `side`). Replaced with instructions, eg: `any(xyz)`, `maybe(0.3)`, `pov(side)`.
+* Removed `rule` and `action` keywords. Rules are now automatically parsed. They can be placed inside or outside of blocks.
+* Replaced `action` with `>>` (sorry Dave).
+* Whitespace is now more significant due to rules not needing to be inside brace brackets. The lexer is stricter on what whitespace is allowed. Inside an element, the first non-empty line is looked at. Its indentation is used to set the standard for the rest of that element. eg: If your first line in an element is indented with one tab, all other lines must be indented with tabs. If you use 2 spaces, all lines in that element must use 2 spaces. TodeSplat will refuse to transpile if an element has inconsistent whitespace.
+```
+element Sand {
+
+    @ => _
+    _    @
+
+    any(XZ) {
+        @  => _
+        #_    #@
+    }
+
+}
+```
