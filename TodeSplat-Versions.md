@@ -68,8 +68,8 @@ change W () => new Water()
 * Removed Super Symmetries (a feature that let you construct 3D diagrams). Now, all diagrams must be 2D only.<br>
 * Removed dynamic element arguments. Replaced by `param` keyword.<br>
 * Removed rule labels (eg: `xyz`, `0.3`, `side`). Replaced with instructions, eg: `any(xyz)`, `maybe(0.3)`, `pov(side)`.
-* Removed `rule` and `action` keywords. Rules are now automatically parsed. They can be placed inside or outside of blocks.
-* Replaced `action` with `>>` (sorry Dave).
+* Removed `rule` keyword. Rules are now automatically parsed. They can be placed inside or outside of blocks.
+* Replaced `action` type with `action` control structure.
 * Whitespace is now more significant due to rules not needing to be inside brace brackets. The lexer is stricter on what whitespace is allowed. Inside an element, the first non-empty line is looked at. Its indentation is used to set the standard for the rest of that element. eg: If your first line in an element is indented with one tab, all other lines must be indented with tabs. If you use 2 spaces, all lines in that element must use 2 spaces. TodeSplat will refuse to transpile if an element has inconsistent whitespace.
 ```
 element Sand {
