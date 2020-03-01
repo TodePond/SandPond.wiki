@@ -9,8 +9,6 @@ def BlockBrace(inner) :: "{" [inner] "}"
 def BlockMulti(inner) :: "{" [Indent, inner, Unindent] "}"
 def Property :: [Name, Javascript]
 
-def Rule = Block(RuleInner)
-
 def Any :: any(Symmetry) [Rules]
 def For :: for(Symmetry) [Rules]
 ```
