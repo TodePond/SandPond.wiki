@@ -7,28 +7,28 @@ Here are some examples of blocks being used:
 **Diagram Block**
 ```
 any(xyz) {
-    @_ -> @@
+    @_ => @@
 }
 ```
 ```
-any(xyz) { @_ -> @@ }
+any(xyz) { @_ => @@ }
 ```
 ```
-any(xyz) @_ -> @@
+any(xyz) @_ => @@
 ```
 <br>
 
 **Element Block**
 ```
 element Forkbomb {
-    any(xyz) @_ -> @@
+    any(xyz) @_ => @@
 }
 ```
 ```
-element Forkbomb { any(xyz) @_ -> @@ }
+element Forkbomb { any(xyz) @_ => @@ }
 ```
 ```
-element Forkbomb any(xyz) @_ -> @@
+element Forkbomb any(xyz) @_ => @@
 ```
 <br>
 
@@ -42,10 +42,10 @@ given @ {
 }
 ```
 ```
-maybe(1/100) @ -> _
+maybe(1/100) @ => _
 ```
 ```
-maybe({ return 1/100 }) @ -> _
+maybe({ return 1/100 }) @ => _
 ```
 ```
 colour "#FC0"
