@@ -20,15 +20,15 @@ any(xyz) @_ -> @@
 
 **Element Block**
 ```
-element Sand {
-    colour "#FC0"
+element Forkbomb {
+    any(xyz) @_ -> @@
 }
 ```
 ```
-element Sand { colour "#FC0" }
+element Forkbomb { any(xyz) @_ -> @@ }
 ```
 ```
-element Sand colour "#FC0"
+element Forkbomb any(xyz) @_ -> @@
 ```
 <br>
 
@@ -57,7 +57,8 @@ colour {
 ```
 <br>
 
-**Inner Javascript Block**
+**Exception**<br>
+If you indent within a naked javascript block (ie: one that isn't surrounded by brace brackets), the block will continue until you unindent.
 ```
 change S () => {
     const sand = new Sand()
