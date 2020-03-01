@@ -1,3 +1,4 @@
+# Note: TodeSplat 4 is not released yet. It is currently in development on the `dev` branch.
 TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
@@ -45,11 +46,8 @@ element Sand {
    
     colour "yellow"
    
-    @ -> _
+    @ => _
     _    @
-
-    @ -> _
-    x    x
 
 }
 ```
@@ -62,7 +60,7 @@ Rules are checked in order. The first rule to match is the one that gets used.
 A rule's diagram shows how things are arranged.<br>
 Let's look at a rule more closely:
 ```
-@ -> _
+@ => _
 _    @
 ```
 Inputs:<br>
@@ -106,7 +104,7 @@ You can make your own output symbols with the following keywords:
 The `any` keyword randomly translates a rule in specified axes:
 ```
 any(x) {
-    @_ -> _@
+    @_ => _@
 }
 ```
 The above rule has a `x` symmetry. It will randomly reflect itself in the x-axis.<br>
@@ -116,15 +114,22 @@ The reflections label can be any combination of `x`, `y` and `z`.<br>
 eg: `xz`<br>
 eg: `xyz`
 
+## Symmetry Loops
+The `for` keyword loops through all translations of specified axes:
+```
+for(xyz) {
+    @_ => @@
+}
+```
+The above rule will loop through all possible translations of `xyz`, until it finds a match.
+
 ## Given
 All `given` inputs must be true for a rule to be chosen.
 ```
 given W (element) => element == Water
 
-rule {
-    W => _
-    @    @
-}
+W => _
+@    @
 ```
 If there is a water atom above me, delete it.
 
@@ -133,10 +138,8 @@ If there is a water atom above me, delete it.
 ```
 change W () => new Water()
 
-rule {
-    @ => @
-    _    W
-}
+@ => @
+_    W
 ```
 This makes a water atom and places it below.
 
@@ -145,9 +148,7 @@ This makes a water atom and places it below.
 ```
 keep n
 
-rule {
-    @ => n
-}
+@ => n
 ```
 This does nothing...
 
@@ -155,9 +156,7 @@ Keeps can still have a function like usual.
 ```
 keep n () => print("I'm doing nothing!")
 
-rule {
-    @ => n
-}
+@ => n
 ```
 
 ## Select
@@ -167,10 +166,8 @@ given W (element) => element == Water
 select W (atom) => atom
 change W (selected) => selected
 
-rule {
-    @ => W
-    W    @
-}
+@ => W
+W    @
 ```
 This selects a water atom below, and swaps places with it.
 
@@ -180,10 +177,8 @@ All `check` inputs must be true for a rule to be chosen. They happen after all o
 given W (element) => element == Water
 check W () => Math.random() < 0.5 
 
-rule {
-    W => _
-    @    @
-}
+W => _
+@    @
 ```
 If there is a water element above me, do a random check that passes 50% of the time, and delete the water.
 
@@ -194,18 +189,16 @@ vote f (element) => element == Fire
 check f (votes) => votes > 2
 change F () => new Fire()
 
-rule {
-     f      .
-    f@f => .F.
-     f      .
-}
+ f      .
+f@f => .F.
+ f      .
 ```
 If there are more than 2 fire atoms, turn myself into fire.
 
 ## Chance
-You can add a number label to say the chance of a rule happening:
+The `maybe` keyword specifies the chance of a rule happening:
 ```
-rule 0.5 {
+maybe(1/2) {
     @ => _
     _    @
 }
@@ -216,7 +209,7 @@ The above rule only happens 50% of the time.
 By default, the rule diagram is positioned as if you are looking from the `front`.<br>
 You can give the rule a label to make the diagram represent another point of view.
 ```
-rule top {
+pov(top) {
     @ => _
     _    @
 }
@@ -232,7 +225,7 @@ Use the `action` keyword to give actions to an element.<br>
 Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.
 ```
 element Dropper {
-    output S ({space}) => SPACE.setAtom(space, ATOM.make(Sand))
+    change S () => new Sand()
     
     // Drop some sand below me
     action {
@@ -241,7 +234,7 @@ element Dropper {
     }
     
     // Afterwards... move into space
-    action xyz { @_ => _@ }
+    any(xyz) @_ => _@
 }
 ```
 
@@ -253,13 +246,13 @@ input S extends #
 This extends the in-built `#` input that checks that there is an atom in the space.
 
 ## Ruleset
-Elements can copy another element's rules (and actions).
+Elements can copy another element's rules (and actions) with the `mimic` keyword.
 ```
 element Snow {
     colour "white"
     change W () => new Water()
-    rule 0.01 { @ => W }
-    ruleset Sand
+    maybe(1/100) @ => W
+    mimic(Sand)
 }
 ```
 This snow element melts 1% of the time. The rest of the time, it behaves like Sand.
