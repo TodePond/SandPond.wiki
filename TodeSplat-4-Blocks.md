@@ -58,18 +58,16 @@ colour {
 <br>
 
 **Exception**<br>
-If you indent within a naked javascript block (ie: one that isn't surrounded by brace brackets), the block will continue until you unindent.
+If you indent within a naked javascript block (ie: one that isn't surrounded by brace brackets), the block will continue until you unindent back.
 ```
 change S () => {
-    const sand = new Sand()
-    return sand
+    return new Sand()
 }
 ```
 ```
 change S {
     return () => {
-        const sand = new Sand()
-        return sand
+        return new Sand()
     }
 }
 ```
