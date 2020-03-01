@@ -84,10 +84,12 @@ There are some in-built inputs that you can use straight away:
 * `*` Anything.
 
 You can also make your own input symbols by using the following keywords:
+* `symbol`
+* `input`
 * `given`
 * `select`
-* `vote` (not currently implemented)
-* `check` (not currently implemented)
+* `vote`
+* `check`
 
 ## Outputs
 Outputs are the symbols you write on the right-hand-side of a rule diagram to say what to do when a rule has been matched.<br>
@@ -97,6 +99,8 @@ Some are built-in already:
 * `.` Do nothing.
 
 You can make your own output symbols with the following keywords:
+* `symbol`
+* `output`
 * `change`
 * `keep`
 
@@ -122,6 +126,24 @@ for(xyz) {
 }
 ```
 The above rule will loop through all possible translations of `xyz`, until it finds a match.
+
+## Symbol
+You can quickly make a symbol with the `symbol` keyword:
+```
+symbol W Water
+
+@ => W
+W    @
+```
+
+## Input, Output
+```
+input a Water
+output a Steam
+
+a => a
+@    @
+```
 
 ## Given
 All `given` inputs must be true for a rule to be chosen.
