@@ -239,7 +239,8 @@ Use the `action` keyword to give actions to an element.<br>
 Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.
 ```
 element Dropper {
-    output S ({space}) => SPACE.setAtom(space, ATOM.make(Sand))
+    
+    change S () => new Sand()
     
     // Drop some sand below me
     action {
@@ -248,7 +249,7 @@ element Dropper {
     }
     
     // Afterwards... move into space
-    action xyz { @_ => _@ }
+    rule xyz { @_ => _@ }
 }
 ```
 
