@@ -82,3 +82,48 @@ any(xyz) {
     @_ => _@
 }
 ```
+# For
+```
+for(Symmetry) [Block]
+```
+For example:
+```
+for(xyz) @_ => @@
+```
+```
+for(x) {
+    @  => _
+    #_    #@
+
+    @_ => _@
+}
+```
+# Property
+```
+[Name] [Javascript]
+```
+For example:
+```
+colour "blue"
+```
+```
+opacity 1/2
+```
+```
+colour prompt("What colour should I be?")
+```
+```
+colour { return prompt("What colour should I be?") }
+```
+```
+opacity {
+    if (debugMode) {
+        return 1
+    } else {
+        return 0
+    }
+}
+```
+```
+meaningOfLife 42 
+```
