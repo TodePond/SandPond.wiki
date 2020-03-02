@@ -145,3 +145,17 @@ meaningOfLife 42
     [Expression]*
 "}"
 ```
+For example:
+```
+{ colour "red" }
+```
+```
+colour "red"
+```
+```
+{
+    colour "red"
+    @# => @_
+    @_ => _@
+}
+```
