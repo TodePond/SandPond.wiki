@@ -9,14 +9,12 @@ element Sand
 ```
 
 ## Properties
-You can give your element properties. Space them out on different lines:
+You can set your element's properties. Space them out on different lines:
 ```
 element Sand {
     colour "yellow"
-    meaningOfLife 42
 }
 ```
-Some properties are in-built and affect things about the element, like `colour`.<br>
 These are all the in-built properties:<br>
 * `colour`
 * `emissive` (emissive colour of the element)
@@ -27,6 +25,14 @@ These are all the in-built properties:<br>
 * `category` (determines which menu category to appear in)
 * `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 * `default` (if true, this element will be picked by the dropper when you load the page)
+
+## Custom Properties
+You can set your own properties with the `prop` keyword:
+```
+element Water {
+    prop temperature 5
+}
+```
 
 ## Data
 Atoms of the element can carry data.<br>
