@@ -8,10 +8,10 @@ For example:
 element Wall
 ```
 ```
-element Res @_ => _@
+element Mover @_ => _@
 ```
 ```
-element Forkbomb { @_ => @@ }
+element Mover { @_ => _@ }
 ```
 ```
 element Faller {
@@ -31,5 +31,45 @@ element Sand {
         @  => _
         #_    #@
     }
+}
+```
+
+# Rule
+```
+[Diagram] => [Diagram]
+```
+For example:
+```
+@_ => _@
+```
+```
+@  => _
+#_    #@
+```
+```
+@     _
+#_ => #@
+```
+
+# Any
+```
+any(Symmetry) [RuleBlock]
+```
+For example:
+```
+any(xyz) @_ => _@
+```
+```
+any(xyz) { @_ => _@ }
+```
+```
+any(xyz) {
+    @_ => _@
+}
+```
+```
+any(xyz) {
+    @# => @_
+    @_ => _@
 }
 ```
