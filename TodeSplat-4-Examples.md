@@ -1,6 +1,6 @@
 # Element
 ```
-element [Name] [ElementBlock]
+element [Name] [Block]
 ```
 
 For example:
@@ -62,7 +62,7 @@ For example:
 
 # Any
 ```
-any(Symmetry) [RuleBlock]
+any(Symmetry) [Block]
 ```
 For example:
 ```
