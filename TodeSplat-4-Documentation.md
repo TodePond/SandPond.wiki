@@ -30,7 +30,7 @@ These are all the in-built properties:<br>
 You can set your own properties with the `prop` keyword:
 ```
 element Water {
-    prop temperature 5
+    prop state "liquid"
 }
 ```
 
