@@ -11,7 +11,7 @@ element Wall
 element Mover @_ => _@
 ```
 ```
-element Mover { @_ => _@ }
+element Copier { @_ => @@ }
 ```
 ```
 element Faller {
@@ -31,6 +31,15 @@ element Sand {
         @  => _
         #_    #@
     }
+}
+```
+```
+element Forkbomb any(xyz) @_ => @@ 
+```
+```
+element Res any(xyz) {
+    colour "green"
+    @_ => _@
 }
 ```
 
