@@ -36,7 +36,7 @@ arg temperature 10
 <br>
 
 # Control
-### `any(symmetries: Javascript) [block: Block]`
+### `any(symmetries: Symmetries) [block: Block]`
 Chooses a random symmetry for that block.
 ```
 any(xyz) {
@@ -45,7 +45,7 @@ any(xyz) {
 ```
 <br>
 
-### `for(symmetries: Javascript) [block: Block]`
+### `for(symmetries: Symmetries) [block: Block]`
 Loops through all symmetries for that block.
 ```
 for(xyz) {
