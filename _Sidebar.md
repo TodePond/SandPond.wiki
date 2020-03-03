@@ -1,2 +1,2 @@
-# TodeSplat 3 (Current Version)
-[Documentation](TodeSplat-Documentation)
+**TodeSplat 3 (Current Version)**<br>
+* [Documentation](TodeSplat-Documentation)
