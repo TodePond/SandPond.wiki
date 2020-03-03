@@ -45,7 +45,7 @@ any(xyz) {
 ```
 <br>
 
-### `for(symmetries: Symmetries) [block: Block]`
+### `for(symmetries: Javascript) [block: Block]`
 Loops through all symmetries for that block.
 ```
 for(xyz) {
@@ -60,4 +60,19 @@ Makes that block only happen a certain percentage of the time.
 maybe(1/100) {
     @ => _
 }
+```
+
+### `pov(pov: Javascript) [block: Block]`
+Makes a block get processed from a different point of view.
+```
+pov(top) {
+    _ => @
+    @    _
+}
+```
+
+### `mimic(element: Javascript)`
+Makes an element mimic all the rules of another element.
+```
+mimic(Sand)
 ```
