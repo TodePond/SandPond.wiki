@@ -1,5 +1,5 @@
 # Elements
-### `element [Name] [Block]`
+### `element [name: Name] [body: Block]`
 Creates a new element.
 ```
 element Sand {}
@@ -7,28 +7,28 @@ element Sand {}
 <br>
 
 # Properties
-### `[Name] [Javascript]`
+### `[name: Name] [value: Javascript]`
 Sets an existing property.
 ```
 colour "yellow"
 ```
 <br>
 
-### `prop [Name] [Javascript]`
+### `prop [name: Name] [value: Javascript]`
 Creates and sets a new property.
 ```
 prop state "liquid"
 ```
 <br>
 
-### `data [Name] [Javascript]`
+### `data [name: Name] [default: Javascript]`
 Creates and sets a default atom property.
 ```
 data temperature 10
 ```
 <br>
 
-### `arg [Name] [Javascript]`
+### `arg [name: Name] [default: Javascript]`
 Creates and sets a default atom property, which gets added to and can be set by the constructor's parameters.  
 ```
 arg temperature 10
@@ -36,7 +36,7 @@ arg temperature 10
 <br>
 
 # Control
-### `any(Javascript) [Block]`
+### `any(symmetries: Javascript) [block: Block]`
 Chooses a random symmetry for that block.
 ```
 any(xyz) {
@@ -45,7 +45,7 @@ any(xyz) {
 ```
 <br>
 
-### `for(Javascript) [Block]`
+### `for(symmetries: Javascript) [block: Block]`
 Loops through all symmetries for that block.
 ```
 for(xyz) {
@@ -54,7 +54,7 @@ for(xyz) {
 ```
 <br>
 
-### `maybe(Javascript) [Block]`
+### `maybe(chance: Javascript) [block: Block]`
 Makes that block only happen a certain percentage of the time.
 ```
 maybe(1/100) {
