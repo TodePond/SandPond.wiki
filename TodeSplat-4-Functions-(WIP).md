@@ -76,3 +76,19 @@ Makes an element mimic all the rules of another element.
 ```
 mimic(Sand)
 ```
+
+# Symbols
+### `given [symbol: Symbol] [function: Javascript]`
+```
+given S (element) => element == Sand
+```
+
+### `select [symbol: Symbol] [function: Javascript`
+```
+select W (atom) => atom
+```
+
+### `check [symbol: Symbol] [function: Javascript]`
+```
+check D () => Math.random() < 1/3
+```e
