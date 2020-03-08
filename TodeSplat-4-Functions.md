@@ -85,40 +85,47 @@ In the order that they happen:
 <br><br>
 
 ### `given [symbol: Symbol] [function: Javascript]`
-All `given` functions must return `true` for a rule to pass.
+All `given` functions must return `true` for a rule to pass.<br>
+The results of `given` functions sometimes get cached, so they may not run every time.
 ```
 given S (element) => element == Sand
 ```
 <br>
 
 ### `vote [symbol: Symbol] [function: Javascript]`
-One successful `vote` site is randomly chosen as the `winner`.<br>
-The `votes` argument shows how many successful votes there were.
+The number of `vote` functions that return `true` is counted. (`votes`)<br>
+One successful site is randomly chosen as the winner.<br>
 ```
 vote f (element) => element == Fire
 ```
 <br>
 
-### `check [symbol: Symbol] [function: Javascript]`
-```
-check f (votes) => votes > 3
-```
-<br>
-
-### `select [symbol: Symbol] [function: Javascript`
+### `select [symbol: Symbol] [function: Javascript]`
+Stores a value or object in the `selected` argument.<br>
+The `selected` argument can be accessed in functions with the same symbol as this function.
 ```
 select W (atom) => atom
 ```
 <br>
 
+### `check [symbol: Symbol] [function: Javascript]`
+All `check` functions must return `true` for a rule to pass.<br>
+The results of `check` functions never get cached, so you can be sure that they will run every time.
+```
+check f (votes) => votes > 3
+```
+<br>
 
 ### `change [symbol: Symbol] [function: Javascript]`
+A `change` function returns the atom to place in that site.
 ```
 change S () => new Sand()
 ```
 <br>
 
 ### `keep [symbol: Symbol] [function: Javascript]?`
+Keeps the atom that is in that site.<br>
+Optionally runs a function.
 ```
 keep .
 ```
