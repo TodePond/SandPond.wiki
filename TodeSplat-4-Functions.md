@@ -92,27 +92,11 @@ given S (element) => element == Sand
 ```
 <br>
 
-### `vote [symbol: Symbol] [function: Javascript]`
-The number of `vote` functions that return `true` is counted. (`votes`)<br>
-One successful site is randomly chosen as the winner.<br>
-```
-vote f (element) => element == Fire
-```
-<br>
-
 ### `select [symbol: Symbol] [function: Javascript]`
 Stores a value or object in the `selected` argument.<br>
 The `selected` argument can be accessed in functions with the same symbol as this function.
 ```
 select W (atom) => atom
-```
-<br>
-
-### `check [symbol: Symbol] [function: Javascript]`
-All `check` functions must return `true` for a rule to pass.<br>
-The results of `check` functions never get cached, so you can be sure that they will run every time.
-```
-check f (votes) => votes > 3
 ```
 <br>
 
