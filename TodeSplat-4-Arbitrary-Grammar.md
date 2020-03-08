@@ -1,6 +1,7 @@
+# Expression Mixup
 Consider this element:
 ```
-element Arbitrary {
+element {
     
     given a true
     given r true
@@ -16,7 +17,7 @@ element Arbitrary {
 ```
 Is this interpreted as:
 ```
-element Arbitrary {
+element {
     
     given a true
     given r true
@@ -32,7 +33,7 @@ element Arbitrary {
 ```
 Or is it interpreted as this:
 ```
-element Arbitrary {
+element {
     
     given a true
     given r true
@@ -48,3 +49,31 @@ element Arbitrary {
 }
 ```
 The answer is... it throws an error, saying that you can't write arbitrary code.
+
+# Rule Mixup
+Consider this element:
+```
+element {
+    @_ => _@
+    __    __
+    _@ => @_
+}
+```
+Should it be interpreted like this:
+```
+element {
+    @_ => _@
+    __    __
+
+    _@ => @_
+}
+```
+Or like this:
+```
+element {
+    @_ => _@
+
+    __    __
+    _@ => @_
+}
+```
