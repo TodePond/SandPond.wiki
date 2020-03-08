@@ -11,6 +11,17 @@ element Sand {
 }
 ```
 
+# One-Symmetry Sand
+```
+element Sand any(xz) {
+    @ => _
+    _    @
+
+    @  => _
+    #_    #@
+}
+```
+
 # Displacing Sand
 ```
 element Sand {
