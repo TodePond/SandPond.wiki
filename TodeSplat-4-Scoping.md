@@ -13,7 +13,7 @@ element Mover @_ => _@
 ```
 
 Everything is scoped to the block that you create it in.<br>
-You can create a block-scoped element:
+For example, you can create a block-scoped element:
 ```
 element Seed {
     element Mover @_ => _@
