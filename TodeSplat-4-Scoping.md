@@ -1,22 +1,23 @@
 Everything you write in TodeSplat is in a block:
 ```
-{
-    // I am in a multi-line block
+// Multi-Line Block
+element Mover {
+    @_ => _@
 }
 
-{ /* I am in a single-line block */ }
+// Single-Line Block
+element Mover { @_ => _@ }
+
+// Inline Block
+element Mover @_ => _@
 ```
 
-At the highest level, there is the global block:
-```
-// I am in the global block
-```
 Everything is scoped to the block that you create it in.<br>
 You can create a block-scoped element:
 ```
-element Foo {
-    element Bar {}
-    change B () => new Bar()
-    @ => B
+element Seed {
+    element Mover @_ => _@
+    change M () => new Mover()
+    @ => M
 }
 ```
