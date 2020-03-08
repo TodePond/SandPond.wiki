@@ -25,8 +25,8 @@ element Arbitrary {
     keep f
     keep o 
 
-    { arg    foo }
-    { .@. => ... }
+    arg foo
+    .@. => ...
 
 }
 ```
@@ -41,10 +41,9 @@ element Arbitrary {
     keep f
     keep o 
 
-    {
-        arg    foo
-        .@. => ...
-    }
+    arg => foo
+    .@.    ...
+
 
 }
 ```
