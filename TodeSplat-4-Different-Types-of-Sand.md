@@ -14,7 +14,8 @@ element Sand {
 # Displacing Sand
 ```
 element Sand {
-    given D (atom, element) => !atom || element == Water
+    given D (space) => space
+    given D (element) => !element || element == Water
     select D (atom) => atom
     change D (selected) => selected
 
@@ -84,7 +85,8 @@ element Sand {
 # Displacing-Through Sand
 ```
 element Sand {
-    given D (atom, element) => !atom || element == Water
+    given D (space) => space
+    given D (element) => !element || element == Water
     select D (atom) => atom
     change D (selected) => selected
 
@@ -104,7 +106,8 @@ element Sand {
 element Sand {
     prop state "solid"
 
-    given D (atom, element) !atom || element.state != "solid"
+    given D (space) => space
+    given D (element) => !element || element.state != "solid"
     select D (atom) => atom
     change D (selected) => selected
 
@@ -118,14 +121,81 @@ element Sand {
 }
 ```
 
-# Vote Sand
+# Displace-Vote Sand
 ```
 element Sand {
+    given D (space) => space
     vote D (atom) => !atom
     vote D (element) => element == Water
     check D (votes) => votes >= 1
     select D (atom) => atom
     change D (selected) => selected
+
+    @ => D
+    D    @
+
+    any(xz) {
+        @  => D
+        #D    #@
+    }
+}
+```
+
+# Printing Sand
+```
+element Sand {
+    symbol F (self) => self
+    keep F () => print("I'm falling!")
+    @ => _
+    _    F
+
+    symbol S (self) => self
+    keep S () => print("I'm sliding!")
+    any(xz) {
+        @  => _
+        #_    #@
+    }
+}
+```
+
+# 2D Sand
+```
+element Sand {
+    @ => _
+    _    @
+
+    any(x) {
+        @  => _
+        #_    #@
+    }
+}
+```
+
+# 2D-Vote Sand
+```
+element Sand {
+    @ => _
+    _    @
+
+    vote e (space, atom) => space && !atom
+    check e (votes) => votes >= 1
+    change s (winner, self, atom) => winner? self : atom 
+     @  =>  _
+    e#e    s#s
+}
+```
+
+# Pusher Sand
+```
+element Sand {
+    given D (space) => space
+    given D (element) => !element || element == Water
+    select D (atom) => atom
+    change D (selected) => selected
+
+    @ => _
+    D    @
+    _    D
 
     @ => D
     D    @
