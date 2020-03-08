@@ -45,7 +45,7 @@ any(xyz) {
 ```
 <br>
 
-### `for(symmetries: Javascript) [block: Block]`
+### `for(symmetries: Symmetries) [block: Block]`
 Loops through all symmetries for that block.
 ```
 for(xyz) {
@@ -61,8 +61,9 @@ maybe(1/100) {
     @ => _
 }
 ```
+<br>
 
-### `pov(pov: Javascript) [block: Block]`
+### `pov(pov: POV) [block: Block]`
 Makes a block get processed from a different point of view.
 ```
 pov(top) {
@@ -70,25 +71,55 @@ pov(top) {
     @    _
 }
 ```
+<br>
 
 ### `mimic(element: Javascript)`
 Makes an element mimic all the rules of another element.
 ```
 mimic(Sand)
 ```
+<br>
 
 # Symbols
+In the order that they happen:
+<br><br>
+
 ### `given [symbol: Symbol] [function: Javascript]`
+All `given` functions must return `true` for a rule to pass.
 ```
 given S (element) => element == Sand
 ```
+<br>
+
+### `vote [symbol: Symbol] [function: Javascript]`
+One successful `vote` site is randomly chosen as the `winner`.<br>
+The `votes` argument shows how many successful votes there were.
+```
+vote f (element) => element == Fire
+```
+<br>
+
+### `check [symbol: Symbol] [function: Javascript]`
+```
+check f (votes) => votes > 3
+```
+<br>
 
 ### `select [symbol: Symbol] [function: Javascript`
 ```
 select W (atom) => atom
 ```
+<br>
 
-### `check [symbol: Symbol] [function: Javascript]`
+
+### `change [symbol: Symbol] [function: Javascript]`
 ```
-check D () => Math.random() < 1/3
-```e
+change S () => new Sand()
+```
+<br>
+
+### `keep [symbol: Symbol] [function: Javascript]?`
+```
+keep .
+```
+<br>
