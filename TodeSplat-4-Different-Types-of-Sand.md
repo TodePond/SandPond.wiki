@@ -198,7 +198,7 @@ element Sand {
 
 # Pusher Sand
 ```
-element Sand {
+element Sand any(xyz) {
     given D (space) => space
     given D (element) => !element || element == Water
     select D (atom) => atom
@@ -208,12 +208,38 @@ element Sand {
     D    @
     _    D
 
+    @     _
+    D  => @
+     _     D
+
+    @  => _
+    D_    @D
+
+    @_ => _D
+    D     @
+
     @ => D
     D    @
 
-    any(xz) {
-        @  => D
-        #D    #@
-    }
+    @     _
+    #D => #@
+     _     D
+
+    @      _
+    #D  => #@
+      _      D
+
+    @      _
+    #D_ => #@D
+
+    @ _ => _ D
+    #D     #@
+
+    @_ => _D
+    #D    #@
+
+    @  => D
+    #D    #@
+
 }
 ```
