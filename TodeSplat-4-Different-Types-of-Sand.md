@@ -196,9 +196,22 @@ element Sand {
 }
 ```
 
+# Pre-Slide Sand
+```
+element Sand any(xz) {
+    
+    @ => _
+    _    @
+
+    @_ => _@ 
+    #_    #_
+
+}
+```
+
 # Pusher Sand
 ```
-element Sand any(xyz) {
+element Sand any(xz) {
     given D (space) => space
     given D (element) => !element || element == Water
     select D (atom) => atom
@@ -240,6 +253,56 @@ element Sand any(xyz) {
 
     @  => D
     #D    #@
+
+}
+```
+
+# Pre-Slide Pusher Sand
+```
+element Sand any(xz) {
+    given D (space) => space
+    given D (element) => !element || element == Water
+    select D (atom) => atom
+    change D (selected) => selected
+    symbol d D
+
+    @ => _
+    D    @
+    _    D
+
+    @     _
+    D  => @
+     _     D
+
+    @  => _
+    D_    @D
+
+    @_ => _D
+    D     @
+
+    @ => D
+    D    @
+
+    @D_ => _@D
+    #d     #d
+
+    @D  => _@
+    #d_    #dD
+
+      _      D
+    @D  => _@
+    #d     #d
+
+     _      D
+    @D  => _@
+    #d     #d
+
+    _      D
+    @D  => _@
+    #d     #d
+
+    @D => D@
+    #d    #d
 
 }
 ```
