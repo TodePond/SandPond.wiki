@@ -10,6 +10,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # One-Symmetry Sand
 ```
@@ -21,6 +22,7 @@ element Sand any(xz) {
     #_    #@
 }
 ```
+<br>
 
 # Displacing Sand
 ```
@@ -39,6 +41,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Gap-Proof Sand
 ```
@@ -52,6 +55,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Super-Slide Sand
 ```
@@ -65,6 +69,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Concise Sand
 ```
@@ -78,6 +83,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Efficient-First Sand
 ```
@@ -92,6 +98,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Displacing-Through Sand
 ```
@@ -111,6 +118,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Property Sand
 ```
@@ -131,6 +139,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Displace-Vote Sand
 ```
@@ -151,6 +160,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # Printing Sand
 ```
@@ -168,6 +178,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # 2D Sand
 ```
@@ -181,6 +192,7 @@ element Sand {
     }
 }
 ```
+<br>
 
 # 2D-Vote Sand
 ```
@@ -195,6 +207,7 @@ element Sand {
     e#e    s#s
 }
 ```
+<br>
 
 # Pre-Slide Sand
 ```
@@ -208,6 +221,7 @@ element Sand any(xz) {
 
 }
 ```
+<br>
 
 # Pusher Sand
 ```
@@ -256,6 +270,7 @@ element Sand any(xz) {
 
 }
 ```
+<br>
 
 # Pre-Slide Pusher Sand
 ```
@@ -306,3 +321,5 @@ element Sand any(xz) {
 
 }
 ```
+<br>
+
