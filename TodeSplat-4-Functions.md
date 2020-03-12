@@ -1,5 +1,5 @@
 # Elements
-### `element [name: Name] [body: Block]`
+### `element [name: Name]? [body: Block]?`
 Creates a new element.
 ```
 element Sand {}
@@ -7,28 +7,28 @@ element Sand {}
 <br>
 
 # Properties
-### `[name: Name] [value: Javascript]`
+### `[name: Name] [value: Javascript]?`
 Sets an existing property.
 ```
 colour "yellow"
 ```
 <br>
 
-### `prop [name: Name] [value: Javascript]`
+### `prop [name: Name] [value: Javascript]?`
 Creates and sets a new property.
 ```
 prop state "liquid"
 ```
 <br>
 
-### `data [name: Name] [default: Javascript]`
+### `data [name: Name] [default: Javascript]?`
 Creates and sets a default atom property.
 ```
 data temperature 10
 ```
 <br>
 
-### `arg [name: Name] [default: Javascript]`
+### `arg [name: Name] [default: Javascript]?`
 Creates and sets a default atom property, which gets added to and can be set by the constructor's parameters.  
 ```
 arg temperature 10
