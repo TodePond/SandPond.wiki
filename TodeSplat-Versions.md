@@ -1,6 +1,7 @@
 Every time I make breaking changes, I increase TodeSplat's version number.<br>
 This page lists all major breaking changes that have happened in TodeSplat.<br>
-It also contains some code examples to demonstrate some of the bigger changes.
+It also contains some code examples to demonstrate some of the bigger changes.<br>
+Note: Many other changes happened. These are only the breaking changes.
 
 ## TodeSplat 0
 * First version.<br>
