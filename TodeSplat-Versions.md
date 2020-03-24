@@ -78,7 +78,7 @@ element Sand {
     @ => _
     _    @
 
-    any(XZ) {
+    any(xz) {
         @  => _
         #_    #@
     }
