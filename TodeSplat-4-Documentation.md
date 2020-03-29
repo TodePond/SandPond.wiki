@@ -143,11 +143,12 @@ W    @
 ```
 
 ## Input, Output
+Like `symbol` but only uses the left-hand-side function (input) or right-hand-side function (output) of an element or symbol.
 ```
-input a Water
-output a Steam
+input W Water
+output S Steam
 
-a => a
+W => S
 @    @
 ```
 
@@ -265,13 +266,6 @@ element Dropper {
     any(xyz) @_ => _@
 }
 ```
-
-## Extend (status: not currently implemented)
-Inputs and outputs can extend other events to combine them together.
-```
-input S extends #
-```
-This extends the in-built `#` input that checks that there is an atom in the space.
 
 ## Ruleset
 Elements can copy another element's rules (and actions) with the `mimic` keyword.
