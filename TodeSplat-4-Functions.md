@@ -1,5 +1,5 @@
 # Elements
-### `element [name: Name]? [body: Block]?`
+### `element [name: Name] [body: Block]?`
 Creates a new element.
 ```
 element Sand {}
