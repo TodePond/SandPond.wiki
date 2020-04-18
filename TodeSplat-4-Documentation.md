@@ -133,7 +133,7 @@ for(xyz) {
 ```
 The above rule will loop through all possible translations of `xyz`, until it finds a match.
 
-## Symbol
+## Symbol (status: not currently implemented)
 You can quickly make a symbol with the `symbol` keyword:
 ```
 symbol W Water
@@ -142,7 +142,7 @@ symbol W Water
 W    @
 ```
 
-## Input, Output
+## Input, Output (status: not currently implemented)
 Like `symbol` but only uses the left-hand-side function (input) or right-hand-side function (output) of an element or symbol.
 ```
 input W Water
