@@ -36,7 +36,7 @@ arg temperature 10
 <br>
 
 # Control
-### `any(symmetries: Symmetries) [block: Block]`
+### `any(symmetries: Javascript) [block: Block]`
 Chooses a random symmetry for that block.
 ```
 any(xyz) {
@@ -45,7 +45,7 @@ any(xyz) {
 ```
 <br>
 
-### `for(symmetries: Symmetries) [block: Block]`
+### `for(symmetries: Javascript) [block: Block]`
 Loops through all symmetries for that block.
 ```
 for(xyz) {
@@ -63,7 +63,7 @@ maybe(1/100) {
 ```
 <br>
 
-### `pov(pov: POV) [block: Block]`
+### `pov(pov: Javascript) [block: Block]`
 Makes a block get processed from a different point of view.
 ```
 pov(top) {
