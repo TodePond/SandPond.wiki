@@ -1,4 +1,4 @@
-# Note: TodeSplat 4 is not released yet. It is currently in development on the `dev` branch.
+# Note: TodeSplat 4 is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool).
 TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
@@ -19,9 +19,7 @@ These are all the in-built properties:<br>
 * `colour`
 * `emissive` (emissive colour of the element)
 * `opacity`
-* `precise` (if true, the dropper tool will only place one atom of the element at a time)
-* `floor` (if true, the dropper tool will place the atom on the floor instead of dropping it from the air)
-* `hidden` (if true, the element will not appear in the menu
+* `hidden` (if true, the element will not appear in the menu)
 * `category` (determines which menu category to appear in)
 * `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
 * `default` (if true, this element will be picked by the dropper when you load the page)
