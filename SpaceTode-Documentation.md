@@ -1,9 +1,9 @@
-# Note: TodeSplat 4 is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool).
-TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
+# Note: SpaceTode is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool). Most things don't work yet. The parser is mostly done. The emitter is partly done. I am currently using the `behave` keyword to hardcode stuff that isn't supported yet.
+SpaceTode is a language that helps you make elements for the Sandboys engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
 ## Element
-The most important part of TodeSplat is the `element` expression. It defines a new element:
+The most important part of SpaceTode is the `element` expression. It defines a new element:
 ```
 element Sand
 ```
@@ -79,7 +79,7 @@ In other words, the rule moves the element down, leaving an empty space behind.
 
 ## Inputs
 Inputs are the symbols you write on the left-hand-side of a rule diagram to check an element's surroundings.<br>
-There are some in-built inputs that you can use straight away:
+In the SandPond engine, there are some in-built inputs that you can use straight away:
 * `@` This atom.
 * `_` An empty space.
 * `#` A non-empty space.
@@ -97,7 +97,7 @@ You can also make your own input symbols by using the following keywords:
 
 ## Outputs
 Outputs are the symbols you write on the right-hand-side of a rule diagram to say what to do when a rule has been matched.<br>
-Some are built-in already:
+In the SandPond engine, some are built-in already:
 * `@` Place this atom in the space.
 * `_` Empty the space.
 * `.` Do nothing.
@@ -131,7 +131,7 @@ for(xyz) {
 ```
 The above rule will loop through all possible translations of `xyz`, until it finds a match.
 
-## Symbol (status: not currently implemented)
+## Symbol
 You can quickly make a symbol with the `symbol` keyword:
 ```
 symbol W Water
@@ -140,7 +140,7 @@ symbol W Water
 W    @
 ```
 
-## Input, Output (status: not currently implemented)
+## Input, Output
 Like `symbol` but only uses the left-hand-side function (input) or right-hand-side function (output) of an element or symbol.
 ```
 input W Water
@@ -198,8 +198,8 @@ W    @
 ```
 This selects a water atom below, and swaps places with it.
 
-## Check (status: not currently implemented)
-All `check` inputs must be true for a rule to be chosen. They happen after all other input checks. Also, they don't get cached like `given`s, so you can be sure that they will always run. Useful for non-deterministic checks or, like when you want to include some random chance. Also useful for checks with side-effects, like displaying to the UI.
+## Check
+All `check` inputs must be true for a rule to be chosen. Only one check gets performed, even if there are multiple copies of the symbol in the diagram. They happen after all other input checks. Also, they don't get cached like `given`s, so you can be sure that they will always run. Useful for non-deterministic checks or, like when you want to include some random chance. Also useful for checks with side-effects, like displaying to the UI.
 ```
 given W (element) => element == Water
 check W () => Math.random() < 0.5 
@@ -209,8 +209,8 @@ W => _
 ```
 If there is a water element above me, do a random check that passes 50% of the time, and delete the water.
 
-## Vote (status: not currently implemented)
-`vote` inputs increase a counter for every character that is true for all its votes. You can check the number of votes in a `check`.
+## Vote
+`vote` inputs increase a counter for every character that is true for all its votes. You can check the number of votes in a `check`. One vote site is randomly chosen as the `winner`.
 ```
 vote f (element) => element == Fire
 check f (votes) => votes > 2
@@ -222,7 +222,7 @@ f@f => .F.
 ```
 If there are more than 2 fire atoms, turn myself into fire.
 
-## Chance
+## Maybe
 The `maybe` keyword specifies the chance of a rule happening:
 ```
 maybe(1/2) {
@@ -249,7 +249,8 @@ Valid points of view:
 
 ## Actions
 Use the `action` keyword to give actions to an element.<br>
-Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.
+Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.<br>
+Actions can even happen after a rule has been chosen.
 ```
 element Dropper {
     change S () => new Sand()
@@ -265,7 +266,7 @@ element Dropper {
 }
 ```
 
-## Ruleset
+## Mimic
 Elements can copy another element's rules (and actions) with the `mimic` keyword.
 ```
 element Snow {
@@ -276,3 +277,14 @@ element Snow {
 }
 ```
 This snow element melts 1% of the time. The rest of the time, it behaves like Sand.
+
+## Behave
+For advanced users - you need to know how the SandPond engine works on the backend to use this effectively.<br>
+The behave keyword lets you write plain javascript to manually define what to do.<br>
+Works like an action - it always runs, even if it is after a rule has been chosen.<br>
+Elements can have more than one `behave`.
+```
+element Vanisher {
+    behave (self, origin) => SPACE.setAtom(origin, new Empty(), Empty)
+}
+```
