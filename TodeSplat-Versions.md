@@ -65,7 +65,12 @@ change W () => new Water()
 ## TodeSplat 3 (current version)
 * Changed how symmetries get selected. Symmetries don't reroll per rule anymore. Instead, one symmetry is chosen for the entire event.
 
-## TodeSplat 4 (planned changes)
+## SpaceTode (planned changes)
+This version works so differently that I decided to give it a new name.<br>
+TodeSplat will be left forever as TodeSplat 3 for legacy purposes.<br>
+Check out the [documentation](../SpaceTode-Documentation) for SpaceTode.<br>
+[This video](https://youtu.be/6UKv2yC-E3E) covers a lot of the changes.<br>
+Here are some of them:<br>
 * Removed Super Symmetries (a feature that let you construct 3D diagrams). Now, all diagrams must be 2D only.<br>
 * Removed dynamic element arguments. Replaced by `arg` keyword.<br>
 * Removed rule labels (eg: `xyz`, `0.3`, `side`). Replaced with instructions, eg: `any(xyz)`, `maybe(0.3)`, `pov(side)`.
