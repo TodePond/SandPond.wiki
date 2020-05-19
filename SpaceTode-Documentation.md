@@ -68,17 +68,17 @@ Let's look at a rule more closely:
 _    @
 ```
 Inputs:<br>
-The `@` symbol shows where the element is.<br>
+The `@` symbol shows where the atom is.<br>
 The `_` symbol checks for an empty space.<br>
-In other words, the rule checks if there is an empty space below the element.
+In other words, the rule checks if there is an empty space below the atom.
 
 Outputs:<br> 
-The `@` symbol shows where to put the element.<br>
+The `@` symbol shows where to put the atom.<br>
 The `_` symbol shows where to put an empty space.<br>
-In other words, the rule moves the element down, leaving an empty space behind.
+In other words, the rule moves the atom down, leaving an empty space behind.
 
 ## Inputs
-Inputs are the symbols you write on the left-hand-side of a rule diagram to check an element's surroundings.<br>
+Inputs are the symbols you write on the left-hand-side of a rule diagram to check an atom's surroundings.<br>
 In the SandPond engine, there are some in-built inputs that you can use straight away:
 * `@` This atom.
 * `_` An empty space.
@@ -281,7 +281,7 @@ This snow element melts 1% of the time. The rest of the time, it behaves like Sa
 ## Behave
 For advanced users - you need to know how the SandPond engine works on the backend to use this effectively.<br>
 The behave keyword lets you write plain javascript to manually define what to do.<br>
-Works like an action - it always runs, even if it is after a rule has been chosen.<br>
+It works like an action - it always runs, even if it is after a rule has been chosen.<br>
 Elements can have more than one `behave`.
 ```
 element Vanisher {
