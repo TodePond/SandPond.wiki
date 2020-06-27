@@ -1,4 +1,4 @@
-TodeSplat is a language that helps you make elements for the Sandboys engine.<br>
+TodeSplat is a language that helps you make elements for the SandPond engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
 ## Element
@@ -57,7 +57,7 @@ element Sand {
 
 }
 ```
-An element's rules show it how to act in the Sandboys world.<br>
+An element's rules show it how to act in the SandPond world.<br>
 It checks its surroundings to see if it matches the left-hand-side of the rule (the inputs).<br>
 If it matches, it changes it to look like the right-hand-side of the rule (the outputs).<br>
 Rules are checked in order. The first rule to match is the one that gets used.
