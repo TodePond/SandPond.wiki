@@ -9,7 +9,7 @@ element Sand
 ```
 
 ## Properties
-You can set your element's properties. Space them out on different lines:
+You can set your element's properties.
 ```
 element Sand {
     colour "yellow"
@@ -55,7 +55,7 @@ element Sand {
 
 }
 ```
-An element's rules show it how to act in the Sandboys world.<br>
+An element's rules show it how to act in the SandPond world.<br>
 It checks its surroundings to see if it matches the left-hand-side of the rule (the inputs).<br>
 If it matches, it changes it to look like the right-hand-side of the rule (the outputs).<br>
 Rules are checked in order. The first rule to match is the one that gets used.
@@ -89,7 +89,6 @@ In the SandPond engine, there are some in-built inputs that you can use straight
 
 You can also make your own input symbols by using the following keywords:
 * `symbol`
-* `input`
 * `given`
 * `select`
 * `vote`
@@ -104,12 +103,11 @@ In the SandPond engine, some are built-in already:
 
 You can make your own output symbols with the following keywords:
 * `symbol`
-* `output`
 * `change`
 * `keep`
 
 ## Symmetries
-The `any` keyword randomly translates a rule in specified axes:
+The `any` keyword randomly translates rules in specified axes:
 ```
 any(x) {
     @_ => _@
@@ -138,16 +136,6 @@ symbol W Water
 
 @ => W
 W    @
-```
-
-## Input, Output
-Like `symbol` but only uses the left-hand-side function (input) or right-hand-side function (output) of an element or symbol.
-```
-input W Water
-output S Steam
-
-W => S
-@    @
 ```
 
 ## Given
@@ -187,7 +175,7 @@ keep n () => print("I'm doing nothing!")
 ```
 
 ## Select
-`select` inputs save data that can be used in an output that uses the same character.
+`select` inputs save data that can be used in an output.
 ```
 given W (element) => element == Water
 select W (atom) => atom
@@ -199,7 +187,7 @@ W    @
 This selects a water atom below, and swaps places with it.
 
 ## Check
-All `check` inputs must be true for a rule to be chosen. Only one check gets performed, even if there are multiple copies of the symbol in the diagram. They happen after all other input checks. Also, they don't get cached like `given`s, so you can be sure that they will always run. Useful for non-deterministic checks or, like when you want to include some random chance. Also useful for checks with side-effects, like displaying to the UI.
+All `check` inputs must be true for a rule to be chosen. Only one check gets performed, even if there are multiple copies of the symbol in the diagram. They happen after all other input checks.
 ```
 given W (element) => element == Water
 check W () => Math.random() < 0.5 
@@ -223,7 +211,7 @@ f@f => .F.
 If there are more than 2 fire atoms, turn myself into fire.
 
 ## Maybe
-The `maybe` keyword specifies the chance of a rule happening:
+The `maybe` keyword specifies the chance of rules happening:
 ```
 maybe(1/2) {
     @ => _
@@ -244,8 +232,11 @@ pov(top) {
 The above rule's diagram is shown from a bird's eye view instead of from the front.<br>
 Valid points of view:
 * `front` (default)
+* `back`
 * `top`
-* `side`
+* `bottom`
+* `right`
+* `left`
 
 ## Actions
 Use the `action` keyword to give actions to an element.<br>
@@ -280,11 +271,9 @@ This snow element melts 1% of the time. The rest of the time, it behaves like Sa
 
 ## Behave
 For advanced users - you need to know how the SandPond engine works on the backend to use this effectively.<br>
-The behave keyword lets you write plain javascript to manually define what to do.<br>
-It works like an action - it always runs, even if it is after a rule has been chosen.<br>
-Elements can have more than one `behave`.
+The behave keyword lets you write plain javascript to manually define what to do.
 ```
 element Vanisher {
-    behave (self, origin) => SPACE.setAtom(origin, new Empty(), Empty)
+    behave (origin) => SPACE.setAtom(origin, new Empty(), Empty)
 }
 ```
