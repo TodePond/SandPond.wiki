@@ -1,5 +1,5 @@
 # Note: SpaceTode is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool). Most things don't work yet. The parser is mostly done. The emitter is partly done. I am currently using the `behave` keyword to hardcode stuff that isn't supported yet.
-SpaceTode is a language that helps you make elements for the Sandboys engine.<br>
+SpaceTode is a language that helps you make elements for the SandPond engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
 ## Element
