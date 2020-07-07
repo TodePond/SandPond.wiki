@@ -199,6 +199,10 @@ W    @
 ```
 This selects a water atom below, and swaps places with it.
 
+## Named Parameters
+When you write functions for `given`, `change`, `keep` or `select`, you can name what parameters you want to use. You can choose from these parameters:
+* `self` 
+
 ## Maybe
 The `maybe` keyword specifies the chance of rules happening:
 ```
