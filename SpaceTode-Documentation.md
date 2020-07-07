@@ -213,7 +213,7 @@ When you write functions for `given`, `change`, `keep` or `select`, you can name
 * `time` (the number of event cycles that have happened since page load)
 * `transformationNumber` (when using a symmetry block, the current transformation number)
 * `possibleSiteNumbers` (when using an `any` block, an array containing possible site numbers for this space)
-* `transformationNumbers` (when using a `for` block, an array containing transformation numbers) TODO: rename to this
+* `transformationNumbers` (when using a `for` block, an array containing transformation numbers)
 
 ## Maybe
 The `maybe` keyword specifies the chance of rules happening:
