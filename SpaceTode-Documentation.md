@@ -1,4 +1,4 @@
-# Note: SpaceTode is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool). It is pretty much finished - I'm not rewriting everything into SpaceTode.
+# Note: SpaceTode is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool). It is pretty much finished - I'm now rewriting everything into SpaceTode.
 
 SpaceTode is a language that helps you make elements for the SandPond engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
