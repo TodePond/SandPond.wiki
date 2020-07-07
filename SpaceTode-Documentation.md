@@ -201,7 +201,19 @@ This selects a water atom below, and swaps places with it.
 
 ## Named Parameters
 When you write functions for `given`, `change`, `keep` or `select`, you can name what parameters you want to use. You can choose from these parameters:
-* `self` 
+* `space`
+* `atom`
+* `element`
+* `origin` (the space that is calling the event)
+* `self` (the atom that is calling the event)
+* `selfElement` (the element that is calling the event)
+* `selected` (a value that was returned by a `select` function of the same symbol)
+* `sites` (an array containing all spaces in the origin's event window)
+* `siteNumber` (the site index of this space)
+* `time` (the number of event cycles that have happened since page load)
+* `transformationNumber` (when using a symmetry block, the current transformation number)
+* `possibleSiteNumbers` (when using an `any` block, an array containing possible site numbers for this space)
+* `transformationNumbers` (when using a `for` block, an array containing transformation numbers) TODO: rename to this
 
 ## Maybe
 The `maybe` keyword specifies the chance of rules happening:
