@@ -140,7 +140,7 @@ for(xyz) {
 ```
 The above rule will loop through all possible translations of `xyz`, until it finds a match.
 
-TODO: The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.
+The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.
 
 ## Symbol
 You can quickly make a symbol with the `symbol` keyword:
