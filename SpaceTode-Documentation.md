@@ -1,4 +1,5 @@
-# Note: SpaceTode is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool). Most things don't work yet. The parser is mostly done. The emitter is partly done. I am currently using the `behave` keyword to hardcode stuff that isn't supported yet.
+# Note: SpaceTode is not released yet. It is currently in development on the dev branch. Try it out [here](https://dev.sandpond.cool). It is pretty much finished - I'm not rewriting everything into SpaceTode.
+
 SpaceTode is a language that helps you make elements for the SandPond engine.<br>
 It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
 
@@ -60,6 +61,14 @@ It checks its surroundings to see if it matches the left-hand-side of the rule (
 If it matches, it changes it to look like the right-hand-side of the rule (the outputs).<br>
 Rules are checked in order. The first rule to match is the one that gets used.
 
+TODO: You can optionally use the `rule` keyword, which may improve readability in longer elements:
+```
+rule {
+    @ => _
+    _    @
+}
+```
+
 ## Diagram
 A rule's diagram shows how things are arranged.<br>
 Let's look at a rule more closely:
@@ -91,8 +100,6 @@ You can also make your own input symbols by using the following keywords:
 * `symbol`
 * `given`
 * `select`
-* `vote`
-* `check`
 
 ## Outputs
 Outputs are the symbols you write on the right-hand-side of a rule diagram to say what to do when a rule has been matched.<br>
@@ -128,6 +135,8 @@ for(xyz) {
 }
 ```
 The above rule will loop through all possible translations of `xyz`, until it finds a match.
+
+TODO: The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.
 
 ## Symbol
 You can quickly make a symbol with the `symbol` keyword:
@@ -185,30 +194,6 @@ change W (selected) => selected
 W    @
 ```
 This selects a water atom below, and swaps places with it.
-
-## Check
-All `check` inputs must be true for a rule to be chosen. Only one check gets performed, even if there are multiple copies of the symbol in the diagram. They happen after all other input checks.
-```
-given W (element) => element == Water
-check W () => Math.random() < 0.5 
-
-W => _
-@    @
-```
-If there is a water element above me, do a random check that passes 50% of the time, and delete the water.
-
-## Vote
-`vote` inputs increase a counter for every character that is true for all its votes. You can check the number of votes in a `check`. One vote site is randomly chosen as the `winner`.
-```
-vote f (element) => element == Fire
-check f (votes) => votes > 2
-change F () => new Fire()
-
- f      .
-f@f => .F.
- f      .
-```
-If there are more than 2 fire atoms, turn myself into fire.
 
 ## Maybe
 The `maybe` keyword specifies the chance of rules happening:
