@@ -9,6 +9,10 @@ The most important part of SpaceTode is the `element` expression. It defines a n
 element Sand
 ```
 
+In the SandPond engine, there are two in-built elements:
+* `Empty` (all spaces are empty by default)
+* `Void` (the element of any space outside of the universe)
+
 ## Properties
 You can set your element's properties.
 ```
