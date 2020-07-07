@@ -65,7 +65,7 @@ It checks its surroundings to see if it matches the left-hand-side of the rule (
 If it matches, it changes it to look like the right-hand-side of the rule (the outputs).<br>
 Rules are checked in order. The first rule to match is the one that gets used.
 
-TODO: You can optionally use the `rule` keyword, which may improve readability in longer elements:
+You can optionally use the `rule` keyword, which may improve readability in longer elements:
 ```
 rule {
     @ => _
