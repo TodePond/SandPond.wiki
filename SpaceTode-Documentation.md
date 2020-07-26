@@ -142,10 +142,15 @@ For example, `xz` means that we don't care about how the `x` and `z` axes change
 They could swap over, flip around, etc.<br>
 
 You can also use certain subsets of symmetries.<br>
-Symmetries have these properties, which that let you access subsets:
-* `directions` ()
-* `rotations`
-* `shifts` ()
+Symmetries have these properties, which let you access subsets:
+* `directions` (only points your diagram in different directions - does not rotate)
+* `rotations` (only rotates your diagram - does not reflect)
+* `shifts` (points your diagram in different directions and then rotates around those directions - does not do any other rotations or reflections)
+
+For example, this element would move in a random `xyz` direction (6 possible directions):
+`
+any(xyz.directions) @_ => _@
+`
 
 ## For
 The `for` keyword loops through all translations of a symmetry (in a random order):
