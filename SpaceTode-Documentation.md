@@ -117,30 +117,54 @@ You can make your own output symbols with the following keywords:
 * `change`
 * `keep`
 
-## Symmetries
-The `any` keyword randomly translates rules in specified axes:
+## Any
+The `any` keyword randomly translates rules in specified symmetry:
 ```
 any(x) {
     @_ => _@
 }
 ```
 The above rule has a `x` symmetry. It will randomly reflect itself in the x-axis.<br>
-In other words, it might move right, or it might move left.
+In other words, it might move right, or it might move left.<br>
+For a full list of symmetries, see below.
 
-The reflections label can be any combination of `x`, `y` and `z`.<br>
+## Symmetries
+NOTE: I'm currently working on this so it's very broken and subject to change.<br>
+Symmetries are sets of translations that transform your diagrams into other shapes.<br>
+They're useful because it means you don't have to write every possible shape of a diagram.<br>
+Symmetries can be any combination of `x`, `y` and `z` in order.<br>
 eg: `xz`<br>
-eg: `xyz`
+eg: `xyz` <br>
+eg: `y` <br>
 
-## Symmetry Loops
-The `for` keyword loops through all translations of specified axes:
+We specify the axes that you don't care about.<br>
+For example, `xz` means that we don't care about how the `x` and `z` axes change.<br>
+They could swap over, flip around, etc.<br>
+
+You can also use certain subsets of symmetries.<br>
+Symmetries have these properties, which that let you access subsets:
+* `directions` ()
+* `rotations`
+* `shifts` ()
+
+## For
+The `for` keyword loops through all translations of a symmetry (in a random order):
 ```
 for(xyz) {
     @_ => @@
 }
 ```
-The above rule will loop through all possible translations of `xyz`, until it finds a match.
+The above rule will loop through all possible translations of `xyz` in a random order, until it finds a match.
 
-The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.
+
+## All
+The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.<br>
+```
+all(xyz) {
+    @_ => @@
+}
+```
+The above rule will loop through all possible translations of `xyz` in a non-random order, until it finds a match.
 
 ## Symbol
 You can quickly make a symbol with the `symbol` keyword:
@@ -243,10 +267,9 @@ Valid points of view:
 * `right`
 * `left`
 
-## Actions
+## Action
 Use the `action` keyword to give actions to an element.<br>
-Elements always try to do every action. This is different to rules: Elements only do the first rule that matches.<br>
-Actions can even happen after a rule has been chosen.
+Actions don't end an atom's behaviour when they match (like rules do).<br>
 ```
 element Dropper {
     change S () => new Sand()
