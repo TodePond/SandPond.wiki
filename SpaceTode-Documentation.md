@@ -148,9 +148,9 @@ Symmetries have these properties, which let you access subsets:
 * `shifts` (points your diagram in different directions and then rotates around those directions - does not do any other rotations or reflections)
 
 For example, this element would move in a random `xyz` direction (6 possible directions):
-`
+```
 any(xyz.directions) @_ => _@
-`
+```
 
 ## For
 The `for` keyword loops through all translations of a symmetry (in a random order):
