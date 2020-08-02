@@ -329,6 +329,67 @@ element Snow {
 ```
 This snow element melts 1% of the time. The rest of the time, it behaves like Sand.
 
+## Sub-Elements
+You can create elements inside elements. This can help you to organise your code. Sub-elements do not appear in the SandPond menu.
+```
+element Snake {
+
+    element Head {
+        // head code goes here...
+    }
+
+    element Tail {
+        // tail code goes here...
+    }
+}
+```
+
+## Blocks
+When you write SpaceTode, you write blocks of code. There are three ways to write a block.<br>
+Multi-line block:
+```
+element Forkbomb {
+    @_ => .$
+}
+```
+Single-line block:
+```
+element Forkbomb { @_ => .$ }
+```
+Naked block:
+```
+element Forkbomb @_ => .$
+```
+
+## Scoping
+Symbols that you declare are block-scoped. They only exist inside the block that they are declared in.<br>
+This code causes an `Unidentified Symbol` error because the `E` symbol doesn't exist in the scope of the diagram:
+```
+element Sand {
+    {
+        symbol E Empty
+    }
+    
+    @ => E
+    E    @
+}
+```
+
+It can be useful to scope different parts of your code so that you can keep track of what different symbols mean:
+```
+element Sand {
+    {
+        symbol W Water
+        @ => W
+        W    @
+    }
+    {
+        symbol W Wind
+        W@_ => ._@
+    }
+}
+```
+
 ## Behave
 For advanced users - you need to know how the SandPond engine works on the backend to use this effectively.<br>
 The behave keyword lets you write plain javascript to manually define what to do.
