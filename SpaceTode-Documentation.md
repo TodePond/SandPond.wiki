@@ -148,10 +148,18 @@ Symmetries have these properties, which let you access subsets:
 * `directions` (only points your diagram in different directions - does not rotate)
 * `rotations` (only rotates your diagram - does not reflect)
 * `shifts` (points your diagram in different directions and then rotates around those directions - does not do any other rotations or reflections)
+* `swaps` (only swaps the axes with each other)
 
 For example, this element would move in a random `xyz` direction (6 possible directions):
 ```
 any(xyz.directions) @_ => _@
+```
+This would have 12 transformations:
+```
+any(xyz.shifts) {
+    @  => _
+     _     @
+}
 ```
 
 ## For
