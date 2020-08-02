@@ -119,6 +119,15 @@ You can make your own output symbols with the following keywords:
 * `change`
 * `keep`
 
+## Symbol
+You can quickly make a symbol with the `symbol` keyword:
+```
+symbol W Water
+
+@ => W
+W    @
+```
+
 ## Any
 The `any` keyword randomly translates rules in specified symmetry:
 ```
@@ -162,33 +171,7 @@ any(xyz.shifts) {
 }
 ```
 
-## For
-The `for` keyword loops through all translations of a symmetry (in a random order):
-```
-for(xyz) {
-    @_ => @@
-}
-```
-The above rule will loop through all possible translations of `xyz` in a random order, until it finds a match.
-
-
-## All
-The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.<br>
-```
-all(xyz) {
-    @_ => @@
-}
-```
 The above rule will loop through all possible translations of `xyz` in a non-random order, until it finds a match.
-
-## Symbol
-You can quickly make a symbol with the `symbol` keyword:
-```
-symbol W Water
-
-@ => W
-W    @
-```
 
 ## Given
 All `given` inputs must be true for a rule to be chosen.
@@ -255,6 +238,24 @@ origin O
 
 O => _
 _    @
+```
+
+## For
+The `for` keyword loops through all translations of a symmetry (in a random order):
+```
+for(xyz) {
+    @_ => @@
+}
+```
+The above rule will loop through all possible translations of `xyz` in a random order, until it finds a match.
+
+
+## All
+The `all` keyword works similarly to the `for` keyword, but it doesn't randomise the order of translations.<br>
+```
+all(xyz) {
+    @_ => @@
+}
 ```
 
 ## Named Parameters
