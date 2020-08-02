@@ -93,17 +93,18 @@ In other words, the rule moves the atom down, leaving an empty space behind.
 ## Inputs
 Inputs are the symbols you write on the left-hand-side of a rule diagram to check an atom's surroundings.<br>
 In the SandPond engine, there are some in-built inputs that you can use straight away:
-* `@` This atom.
+* `@` The centre of the diagram.
 * `_` An empty space.
 * `#` A non-empty space.
 * `.` Any space.
-* `x` Not a space (ie: the edge of the universe).
-* `*` Anything.
+* `*` Not a space (ie: the edge of the universe).
+* `$` This element.
 
 You can also make your own input symbols by using the following keywords:
 * `symbol`
 * `given`
 * `select`
+* `check`
 
 ## Outputs
 Outputs are the symbols you write on the right-hand-side of a rule diagram to say what to do when a rule has been matched.<br>
@@ -227,6 +228,25 @@ change W (selected) => selected
 W    @
 ```
 This selects a water atom below, and swaps places with it.
+
+## Check
+All `check` inputs must be true for a rule to be chosen. Only one `check` function is done per symbol. Unlike given, it is never cached.
+```
+given W (element) => element === Water
+check W () => Math.random() < 0.2
+
+WWW   ...
+ @ =>  _
+```
+
+## Origin
+`origin` symbols show where the centre of the diagram is.
+```
+origin O
+
+O => _
+_    @
+```
 
 ## Named Parameters
 When you write functions for `given`, `change`, `keep` or `select`, you can name what parameters you want to use. You can choose from these parameters:
