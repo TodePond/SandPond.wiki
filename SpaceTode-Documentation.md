@@ -49,6 +49,20 @@ element Sand {
 }
 ```
 
+## Arguments
+You can set the arguments you expect when constructing an atom (and their default values).
+```
+element Explosion {
+    arg size 10
+    arg colour "red"
+}
+```
+When you make an Explosion atom somewhere in your code, you could use those arguments:
+```
+new Explosion(20, "yellow")
+```
+Note: You would still need to implement what those arguments do in your element's code.
+
 ## Rules
 You can give your element rules by drawing rule diagrams:
 ```
@@ -222,7 +236,7 @@ W    @
 This selects a water atom below, and swaps places with it.
 
 ## Check
-All `check` inputs must be true for a rule to be chosen. Only one `check` function is done per symbol. Unlike given, it is never cached.
+All `check` inputs must be true for a rule to be chosen. Only one `check` function is done per symbol. Unlike `given`, it is never cached.
 ```
 given W (element) => element === Water
 check W () => Math.random() < 0.2
@@ -273,6 +287,8 @@ When you write functions for `given`, `change`, `keep` or `select`, you can name
 * `sites` (an array containing all spaces in the origin's event window)
 * `siteNumber` (the site index of this space)
 * `time` (the number of event cycles that have happened since page load)
+
+The parameters below are used for internal purposes, but are still available:
 * `transformationNumber` (when using a symmetry block, the current transformation number)
 * `possibleSiteNumbers` (when using an `any` block, an array containing possible site numbers for this space)
 * `possibleXs` (when using an `any` block, an array containing possible relative x-values for this space)
