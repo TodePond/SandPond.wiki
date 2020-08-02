@@ -398,9 +398,26 @@ element Sand {
 }
 ```
 
+## JavaScript
+All values and functions are written in embedded JavaScript in SpaceTode. For example, all the symbol functions are written in JavaScript:
+```
+given W (element) => element === Water
+```
+The JavaScript above is `(element) => element === Water`.<br>
+You can extend your JavaScript over multiple lines by ending a line with a bracket:
+```
+given W (element) => {
+    return element === Water
+}
+```
+You can also place your JavaScript within brace brackets if you want to make a closure:
+```
+given W { return (element) => element === Water }
+```
+
 ## Behave
-For advanced users - you need to know how the SandPond engine works on the backend to use this effectively.<br>
-The behave keyword lets you write plain javascript to manually define what to do.
+You need to know how the SandPond engine works on the backend to use this effectively.<br>
+The behave keyword lets you write plain JavaScript to manually define what to do.
 ```
 element Vanisher {
     behave (origin) => SPACE.setAtom(origin, new Empty(), Empty)
