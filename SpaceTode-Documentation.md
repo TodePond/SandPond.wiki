@@ -24,6 +24,7 @@ These are all the in-built properties:<br>
 * `colour`
 * `emissive` (emissive colour of the element)
 * `opacity`
+* `visible` (if false, the element will not render in the world)
 * `hidden` (if true, the element will not appear in the menu)
 * `category` (determines which menu category to appear in)
 * `pour` (if true, holding down the mouse button will continue to pour more atoms, default is true)
