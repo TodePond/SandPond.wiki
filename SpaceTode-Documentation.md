@@ -344,11 +344,11 @@ You can create elements inside elements. This can help you to organise your code
 element Snake {
 
     element Head {
-        // head code goes here...
+        // Snake.Head code goes here...
     }
 
     element Tail {
-        // tail code goes here...
+        // Snake.Tail code goes here...
     }
 }
 ```
