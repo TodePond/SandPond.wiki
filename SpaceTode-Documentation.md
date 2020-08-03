@@ -166,27 +166,6 @@ We specify the axes that you don't care about.<br>
 For example, `xz` means that we don't care about how the `x` and `z` axes change.<br>
 They could swap over, flip around, etc.<br>
 
-You can also use certain subsets of symmetries.<br>
-Symmetries have these properties, which let you access subsets:
-* `directions` (only points your diagram in different directions - does not rotate)
-* `rotations` (only rotates your diagram - does not reflect)
-* `shifts` (points your diagram in different directions and then rotates around those directions - does not do any other rotations or reflections)
-* `swaps` (only swaps the axes with each other)
-
-For example, this element would move in a random `xyz` direction (6 possible directions):
-```
-any(xyz.directions) @_ => _@
-```
-This would have 12 transformations:
-```
-any(xyz.shifts) {
-    @  => _
-     _     @
-}
-```
-
-The above rule will loop through all possible translations of `xyz` in a non-random order, until it finds a match.
-
 ## Given
 All `given` inputs must be true for a rule to be chosen.
 ```
@@ -272,6 +251,26 @@ all(xyz) {
 }
 ```
 
+## Symmetry Subsets
+You can also use certain subsets of symmetries.<br>
+Symmetries have these properties, which let you access subsets:
+* `directions` (only points your diagram in different directions - does not rotate)
+* `rotations` (only rotates your diagram - does not reflect)
+* `shifts` (points your diagram in different directions and then rotates around those directions - does not do any other rotations or reflections)
+* `swaps` (only swaps the axes with each other)
+
+For example, this element would move in a random `xyz` direction (6 possible directions):
+```
+any(xyz.directions) @_ => _@
+```
+This would have 12 transformations:
+```
+any(xyz.shifts) {
+    @  => _
+     _     @
+}
+```
+
 ## Named Parameters
 When you write functions for `given`, `change`, `keep` or `select`, you can name what parameters you want to use. You can choose from these parameters:
 * `space`
@@ -308,7 +307,7 @@ The above rule only happens 50% of the time.
 
 ## Point of View
 By default, the rule diagram is positioned as if you are looking from the `front`.<br>
-You can give the rule a label to make the diagram represent another point of view.
+You can use the `pov` keyword to make the diagram represent another point of view.
 ```
 pov(top) {
     @ => _
