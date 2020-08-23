@@ -1,6 +1,6 @@
 This guide shows you how to make your first element in SandPond, using the SpaceTode language.<br>
 It is intended for absolute beginners. For more detailed information, please check out the [SpaceTode Documentation](%5BSpaceTode%5D-Documentation).<br>
-If you get stuck somewhere, or something seems to be going wrong, please check out the [Troubleshooting page](%5BSpaceTode%5D-Troubleshooting) at the bottom.<br>
+If you get stuck somewhere, or something seems to be going wrong, please check out the [Troubleshooting page](%5BSpaceTode%5D-Troubleshooting).<br>
 Please let [@todepond](https://twitter.com/todepond) know if you want any help :)
 
 # Download
@@ -77,3 +77,6 @@ The `@` represents your element.<br>
 The `_` represents an empty space.<br>
 So... the rule makes the element fall down if there's an empty space below it.<br>
 Try dropping your element now. It should fall downwards!
+
+# More
+For more information, please check out the [SpaceTode Documentation](%5BSpaceTode%5D-Documentation).
