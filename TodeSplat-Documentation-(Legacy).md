@@ -1,5 +1,9 @@
-TodeSplat is a language that helps you make elements for the SandPond engine.<br>
-It is heavily inspired by [SPLAT](https://github.com/DaveAckley/SPLAT) and shares many principles.
+TodeSplat is an old language that I used to write elements with.<br>
+It is still active on [this old branch](https://github.com/l2wilson94/SandPond/tree/todesplat).<br>
+You can still try out this old version at [todesplat.sandpond.cool](https://todesplat.sandpond.cool).<br>
+
+I recommend that you go to the new version instead on the [main branch](https://github.com/l2wilson94/SandPond/tree/main).<br>
+The new version uses the new [SpaceTode language](../SpaceTode-Documentation) instead.<br>
 
 ## Element
 The most important part of TodeSplat is the `element` expression. It defines a new element:
