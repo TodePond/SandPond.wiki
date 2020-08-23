@@ -12,7 +12,7 @@ Download the SandPond engine in one of the following ways:
 Then, find and open `index.html` in your web browser to check that SandPond is working.
 
 # Name
-Find and open `elements.js` in a text editor. It is in the same folder as `index.html`.<br>
+Find and open `CustomElements.js` in a text editor. It is in the same folder as `index.html`.<br>
 Write `element MyFirstElement` inside the middle of the file (or whatever name you want):
 ```js
 SpaceTode `
