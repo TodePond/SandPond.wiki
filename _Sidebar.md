@@ -1,2 +1,2 @@
-**[Home](Home)**
-**[SpaceTode Documentation](SpaceTode-Documentation)**
+* [Home](Home)
+* [SpaceTode Documentation](SpaceTode-Documentation)
