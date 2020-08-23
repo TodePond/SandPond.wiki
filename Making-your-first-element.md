@@ -1,6 +1,6 @@
 This guide shows you how to make your first element in SandPond, using the SpaceTode language.<br>
-It is intended for absolute beginners. For more detailed information, please check out the [SpaceTode Documentation](SpaceTode-Documentation).<br>
-If you get stuck somewhere, or something seems to be going wrong, please check out the [Troubleshooting section](#Troubleshooting) at the bottom.<br>
+It is intended for absolute beginners. For more detailed information, please check out the [SpaceTode Documentation](%5BSpaceTode%5D-Documentation).<br>
+If you get stuck somewhere, or something seems to be going wrong, please check out the [Troubleshooting page](%5BSpaceTode%5D-Troubleshooting) at the bottom.<br>
 Please let [@todepond](https://twitter.com/todepond) know if you want any help :)
 
 # Download
