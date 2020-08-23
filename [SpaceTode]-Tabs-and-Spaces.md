@@ -1,4 +1,4 @@
-SpaceTode has some strict syntax rules. If you don't follow them, it will throw an error.
+SpaceTode has some strict syntax rules about tabs and spaces. If you don't follow them, it will throw an error.
 
 # Consistent Indent Size
 Every indent must be the same size.
