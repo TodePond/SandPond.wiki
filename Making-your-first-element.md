@@ -5,7 +5,7 @@ Please let [@todepond](https://twitter.com/todepond) know if you want any help :
 
 # Download
 Download the SandPond engine in one of the following ways:
-* Click [here](https://github.com/l2wilson94/SandPond/archive/master.zip) to download the SandPond engine, and then extract it.<br>
+* Click [here](https://github.com/l2wilson94/SandPond/archive/main.zip) to download the SandPond engine, and then extract it.<br>
 -OR-
 * Clone the SandPond engine using the GitHub client.<br>
 -OR-
