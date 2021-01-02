@@ -10,4 +10,4 @@ Otherwise, you could google how to open the console in your browser.<br>
 If you are still not sure what is wrong, please feel free to contact [@todepond](https://twitter.com/todepond) for some help :)
 
 # Syntax Rules
-SpaceTode has some strict syntax rules. [This page](SpaceTode-Tabs-and-Spaces-Rules) highlights some things that are not allowed by the parser.
+SpaceTode has some strict syntax rules. [This page](SpaceTode-Tabs-and-Spaces) highlights some things that are not allowed by the parser.
